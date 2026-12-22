@@ -1,6 +1,12 @@
 node_modules
 .next
 out
-.env*.local
+.test-dist
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
 *.tsbuildinfo
 next-env.d.ts

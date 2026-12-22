@@ -1,7 +1,9 @@
-name: Deploy GitHub Pages
+name: Verify & Deploy GitHub Pages
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -24,15 +26,23 @@ jobs:
           node-version: "20"
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: TypeScript strict check
+        run: npm run typecheck
+      - name: Unit & Security Abuse Tests
+        run: npm test
+      - name: Production Static Export Build
+        run: npm run build
         env:
           NODE_ENV: production
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: out
 
   deploy:
     needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

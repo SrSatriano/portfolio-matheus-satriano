@@ -6,9 +6,9 @@ const config: Config = {
     extend: {
       colors: {
         ink: {
-          DEFAULT: "#060a12",
-          50: "#0c1220",
-          100: "#111827",
+          DEFAULT: "#05080f",
+          50: "#0b111e",
+          100: "#111a2d",
           200: "#1e293b",
         },
         accent: {
@@ -16,15 +16,16 @@ const config: Config = {
           dim: "#0891b2",
           glow: "#67e8f9",
         },
-        mint: "#34d399",
+        mint: "#10b981",
         cinema: {
-          gold: "#fbbf24",
-          red: "#f87171",
+          gold: "#f59e0b",
+          amber: "#fbbf24",
+          red: "#f43f5e",
         },
       },
       fontFamily: {
-        display: ["var(--font-cinzel)", "var(--font-sora)", "serif"],
-        body: ["var(--font-source)", "system-ui", "sans-serif"],
+        display: ["var(--font-bricolage)", "system-ui", "sans-serif"],
+        body: ["var(--font-plex)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains)", "monospace"],
       },
       animation: {

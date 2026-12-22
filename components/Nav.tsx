@@ -1,15 +1,17 @@
 "use client";
 
 import { profile } from "@/data/projects";
+import { safeExternalUrl } from "@/lib/security";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const links = [
+  { href: "#protocolos", label: "Protocolos", accent: true },
+  { href: "#ecossistema", label: "Ecossistema" },
   { href: "#cortalive", label: "CortaLive", hot: true },
   { href: "#lhn-v90", label: "LHN V90" },
   { href: "#projetos", label: "Projetos" },
   { href: "#numeros", label: "Números" },
-  { href: "#sobre", label: "Sobre" },
   { href: "#contato", label: "Contato" },
 ];
 
@@ -35,37 +37,62 @@ export function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled || open
-          ? "border-b border-white/10 bg-ink/85 backdrop-blur-xl"
-          : "bg-gradient-to-b from-ink/80 to-transparent"
+          ? "border-b border-white/10 bg-ink/88 backdrop-blur-xl"
+          : "bg-gradient-to-b from-ink/85 to-transparent"
       }`}
     >
-      <nav aria-label="Principal" className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <nav
+        aria-label="Principal"
+        className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4"
+      >
         <a
           href="#"
-          className="font-display text-lg font-semibold tracking-tight text-white"
+          className="flex items-center gap-2 font-display text-lg font-extrabold tracking-tight text-white"
         >
-          MRS<span className="text-accent">.</span>
+          <span>
+            MRS<span className="text-accent">.</span>
+          </span>
+          <span className="hidden rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-widest text-slate-400 lg:inline">
+            AppSec &amp; Quant
+          </span>
         </a>
 
-        <ul className="hidden items-center gap-6 md:flex">
+        <ul className="hidden items-center gap-5 md:flex lg:gap-6">
           {links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 className={`font-mono text-xs uppercase tracking-wider transition hover:text-accent ${
-                  l.hot ? "text-pink-300" : "text-slate-400"
+                  l.hot
+                    ? "text-pink-300"
+                    : l.accent
+                      ? "text-amber-300"
+                      : "text-slate-400"
                 }`}
               >
                 {l.label}
-                {l.hot && <span className="ml-1.5 inline-block h-1.5 w-1.5 -translate-y-1.5 rounded-full bg-pink-400" />}
+                {l.hot && (
+                  <span
+                    className="ml-1.5 inline-block h-1.5 w-1.5 -translate-y-1 rounded-full bg-pink-400"
+                    aria-hidden
+                  />
+                )}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <a
-            href={profile.github}
+            href={safeExternalUrl(profile.lhnNexusUrl)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-full border border-teal-400/35 bg-teal-500/10 px-3.5 py-2 font-mono text-xs text-teal-200 transition hover:bg-teal-500/20 lg:inline-flex"
+          >
+            LHN Nexus
+          </a>
+          <a
+            href={safeExternalUrl(profile.github)}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden rounded-full border border-accent/40 bg-accent/10 px-4 py-2 font-mono text-xs text-accent transition hover:bg-accent/20 sm:inline-flex"
@@ -106,25 +133,33 @@ export function Nav() {
                   key={l.href}
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
+                  transition={{ delay: i * 0.04 }}
                 >
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className="block py-3 font-display text-lg text-white"
+                    className="block py-3 font-display text-lg font-semibold text-white"
                   >
                     {l.label}
                   </a>
                 </motion.li>
               ))}
-              <li className="pt-4">
+              <li className="flex flex-wrap gap-3 pt-4">
                 <a
-                  href={profile.github}
+                  href={safeExternalUrl(profile.github)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex rounded-full bg-accent px-5 py-2.5 font-mono text-xs font-semibold text-ink"
                 >
                   GitHub
+                </a>
+                <a
+                  href={safeExternalUrl(profile.lhnNexusUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex rounded-full border border-teal-400/40 bg-teal-500/10 px-5 py-2.5 font-mono text-xs font-semibold text-teal-200"
+                >
+                  LHN Nexus
                 </a>
               </li>
             </ul>

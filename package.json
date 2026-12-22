@@ -1,12 +1,15 @@
 {
   "name": "portfolio-matheus-satriano",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test .test-dist/tests/security-and-catalog.test.js",
+    "verify": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "framer-motion": "^12.40.0",

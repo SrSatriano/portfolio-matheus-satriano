@@ -8,12 +8,15 @@ import {
   repoUrl,
   type Project,
 } from "@/data/catalog";
+import { safeExternalUrl } from "@/lib/security";
 import { motion } from "framer-motion";
 import type { CSSProperties, ReactNode } from "react";
 
 function Badge({ children, tone }: { children: ReactNode; tone: string }) {
   return (
-    <span className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider ${tone}`}>
+    <span
+      className={`rounded-full border px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider ${tone}`}
+    >
       {children}
     </span>
   );
@@ -24,11 +27,14 @@ export function ProjectCard({ project: p }: { project: Project }) {
   const style = { "--c": cat.color } as CSSProperties;
   const url = repoUrl(p.name);
   const ci = ciUrl(p);
+  const safeDemo = p.demo ? safeExternalUrl(p.demo, "") : "";
+  const safeDownload = p.download ? safeExternalUrl(p.download, "") : "";
+
   const links = [
     { href: url, label: "Código", icon: "github" },
     { href: `${url}#readme`, label: "README", icon: "book" },
-    ...(p.download ? [{ href: p.download, label: "Baixar", icon: "download" }] : []),
-    ...(p.demo ? [{ href: p.demo, label: "Site", icon: "globe" }] : []),
+    ...(safeDownload ? [{ href: safeDownload, label: "Baixar", icon: "download" }] : []),
+    ...(safeDemo ? [{ href: safeDemo, label: "Site", icon: "globe" }] : []),
   ];
 
   return (
@@ -37,12 +43,15 @@ export function ProjectCard({ project: p }: { project: Project }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.97 }}
-      transition={{ duration: 0.3 }}
+      transition={{ duration: 0.28 }}
       style={style}
       className="project-card card-glass group relative flex h-full flex-col overflow-hidden p-5"
     >
-      <div className="absolute inset-x-0 top-0 h-[3px] bg-[var(--c)] opacity-70" />
-      <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[var(--c)] opacity-[0.07] blur-2xl transition group-hover:opacity-[0.16]" />
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-[var(--c)] opacity-75" />
+      <div
+        className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[var(--c)] opacity-[0.07] blur-2xl transition group-hover:opacity-[0.18]"
+        aria-hidden
+      />
 
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">
@@ -54,13 +63,15 @@ export function ProjectCard({ project: p }: { project: Project }) {
           </span>
         </div>
         <div className="flex flex-wrap justify-end gap-1.5">
-          {p.new && <Badge tone="border-red-400/50 bg-red-500/10 text-red-300">Novo</Badge>}
-          {p.featured && !p.new && <Badge tone="border-amber-400/40 bg-amber-400/10 text-amber-300">★ Destaque</Badge>}
+          {p.new && <Badge tone="border-rose-400/50 bg-rose-500/10 text-rose-300">Novo</Badge>}
+          {p.featured && !p.new && (
+            <Badge tone="border-amber-400/40 bg-amber-400/10 text-amber-300">★ Destaque</Badge>
+          )}
           {p.ci && <Badge tone="border-emerald-400/40 bg-emerald-400/10 text-emerald-300">CI</Badge>}
         </div>
       </div>
 
-      <h3 className="mt-4 font-display text-xl font-semibold leading-tight text-white">
+      <h3 className="mt-4 font-display text-xl font-bold leading-tight text-white">
         <a
           href={url}
           target="_blank"
@@ -86,14 +97,20 @@ export function ProjectCard({ project: p }: { project: Project }) {
       <div className="mt-auto pt-5">
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="mr-1 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200">
-            <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: LANG_COLORS[p.lang] ?? "#64748b" }} />
+            <span
+              className="h-2.5 w-2.5 rounded-full"
+              style={{ backgroundColor: LANG_COLORS[p.lang] ?? "#64748b" }}
+            />
             {p.lang}
           </span>
           {p.stack
             .filter((s) => s !== p.lang)
             .slice(0, 4)
             .map((s) => (
-              <span key={s} className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-slate-400">
+              <span
+                key={s}
+                className="rounded-md border border-white/10 bg-white/[0.03] px-1.5 py-0.5 font-mono text-[10px] text-slate-400"
+              >
                 {s}
               </span>
             ))}
@@ -113,13 +130,21 @@ export function ProjectCard({ project: p }: { project: Project }) {
             </a>
           ))}
           {ci && (
-            <a href={ci} target="_blank" rel="noopener noreferrer" className="ml-auto" aria-label={`Status do CI de ${p.title}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`${ci}/badge.svg`} alt="CI" className="h-4" loading="lazy" />
+            <a
+              href={ci}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300 transition hover:border-emerald-300/65 hover:bg-emerald-500/20"
+              aria-label={`Ver pipeline CI de ${p.title}`}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden />
+              CI Actions ↗
             </a>
           )}
           {!ci && p.license && (
-            <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-slate-600">{p.license}</span>
+            <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-slate-500">
+              {p.license}
+            </span>
           )}
         </div>
       </div>

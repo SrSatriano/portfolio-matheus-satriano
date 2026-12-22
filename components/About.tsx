@@ -30,10 +30,10 @@ const pillars = [
 ];
 
 const principles = [
-  ["Soberania", "Menos dependência externa quando a estação local já resolve o problema."],
-  ["Precisão", "Métrica, teste e benchmark antes de qualquer promessa de performance."],
-  ["Operação", "Logs, portas, fluxos e estados explícitos para ninguém pilotar no escuro."],
-  ["Clareza", "README como mapa de decisão, não como enfeite no rodapé do repositório."],
+  ["Zero Trust", "Front-end é público e hostil: contratos validados, allowlist de URLs, CSP e zero segredos no bundle."],
+  ["Anti-Vibe Coding", "Esqueleto, DTOs e testes hostis antes da lógica; código vulnerável ou acoplado é descartado."],
+  ["Soberania Local", "Se o dado não precisa sair da máquina, o sistema nasce local — nuvem só por necessidade técnica."],
+  ["Operação & Memória", "Logs úteis, CI automatizado, README em pt-BR e governança viva em memorias/."],
 ];
 
 export function About() {

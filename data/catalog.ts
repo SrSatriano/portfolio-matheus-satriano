@@ -1,83 +1,60 @@
 /**
- * Catálogo dos repositórios públicos de @SrSatriano.
+ * Catálogo validado dos repositórios públicos e protocolos de @SrSatriano.
  *
- * `catalog.json` é a mesma base usada para gerar o README do perfil
- * (github.com/SrSatriano/SrSatriano → data/projects.json). Para atualizar,
- * copie o arquivo de lá para cá; tudo nesta página é derivado dele.
+ * `catalog.json` é sincronizado a partir de `SrSatriano/SrSatriano -> data/projects.json`.
  */
 import raw from "./catalog.json";
+import {
+  validateCatalogData,
+  type BibleCinemaMeta,
+  type Category,
+  type CategoryId,
+  type CortaLiveMeta,
+  type IconName,
+  type PipelinePhase,
+  type Project,
+  type Protocol,
+} from "@/lib/catalog-contract";
+import { safeExternalUrl } from "@/lib/security";
 
-export type CategoryId =
-  | "quant"
-  | "ai"
-  | "media"
-  | "product"
-  | "web3"
-  | "infra"
-  | "origins";
-
-export type IconName =
-  | "chart"
-  | "chip"
-  | "play"
-  | "briefcase"
-  | "cube"
-  | "server"
-  | "sprout";
-
-export type Category = {
-  id: CategoryId;
-  title: string;
-  short: string;
-  color: string;
-  color_light: string;
-  emoji: string;
-  icon: IconName;
-  intro: string;
+export type {
+  BibleCinemaMeta,
+  Category,
+  CategoryId,
+  CortaLiveMeta,
+  IconName,
+  PipelinePhase,
+  Project,
+  Protocol,
 };
 
-export type Project = {
-  name: string;
-  cat: CategoryId;
-  lang: string;
-  title: string;
-  summary: string;
-  highlights: string[];
-  stack: string[];
-  created: string;
-  featured?: boolean;
-  new?: boolean;
-  ci?: string;
-  license?: string;
-  demo?: string;
-  download?: string;
-  no_lang?: boolean;
-};
-
-type Catalog = {
-  owner: string;
-  updated: string;
-  categories: Category[];
-  projects: Project[];
-};
-
-const catalog = raw as Catalog;
+const catalog = validateCatalogData(raw);
 
 export const owner = catalog.owner;
 export const updated = catalog.updated;
 export const categories = catalog.categories;
 export const projects = catalog.projects;
+export const protocols: Protocol[] = catalog.protocols ?? [];
+export const pipeline: PipelinePhase[] = catalog.pipeline ?? [];
+export const cortaliveMeta = catalog.cortalive;
+export const biblecinemaMeta = catalog.biblecinema;
 
 export const categoryById = Object.fromEntries(
   categories.map((c) => [c.id, c])
 ) as Record<CategoryId, Category>;
 
+export const projectByName = Object.fromEntries(
+  projects.map((p) => [p.name, p])
+) as Record<string, Project>;
+
 export function repoUrl(name: string) {
-  return `https://github.com/${owner}/${name}`;
+  return safeExternalUrl(`https://github.com/${owner}/${encodeURIComponent(name)}`);
 }
 
 export function ciUrl(p: Project) {
-  return p.ci ? `${repoUrl(p.name)}/actions/workflows/${p.ci}` : undefined;
+  return p.ci
+    ? safeExternalUrl(`${repoUrl(p.name)}/actions/workflows/${encodeURIComponent(p.ci)}`)
+    : undefined;
 }
 
 export const LANG_COLORS: Record<string, string> = {
@@ -112,7 +89,8 @@ const MILESTONES: Record<string, string> = {
   "2026-04": "LHN Sovereign V90 público",
   "2026-05": "Módulos open source + portfólio",
   "2026-10": "Site do Satriano Studio",
-  "2026-11": "CortaLive, ferramentas de produto e apps",
+  "2026-11": "CortaLive Pro, lhnnexus.com e apps",
+  "2026-12": "BibleCinemaOS v1.11 e protocolos AppSec",
 };
 
 function computeStats() {
@@ -147,6 +125,7 @@ function computeStats() {
   return {
     total: projects.length,
     categories: categories.length,
+    protocolsCount: protocols.length,
     languages,
     languageCount: languages.length,
     withCi: projects.filter((p) => p.ci).length,
