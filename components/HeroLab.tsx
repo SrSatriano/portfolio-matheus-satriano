@@ -1,5 +1,6 @@
 "use client";
 
+import { ConstellationBg } from "@/components/ConstellationBg";
 import { Icon } from "@/components/Icon";
 import { useLab } from "@/components/LabContext";
 import { MatchingEngineCanvas } from "@/components/MatchingEngineCanvas";
@@ -8,10 +9,20 @@ import { profile } from "@/data/projects";
 import { safeExternalUrl } from "@/lib/security";
 
 export function HeroLab() {
-  const { setPaletteOpen } = useLab();
+  const { setPaletteOpen, lang } = useLab();
+  const pt = lang === "pt";
+
+  const telemetry = [
+    { label: pt ? "módulos MIT" : "MIT modules", value: String(stats.total) },
+    { label: pt ? "dossiês privados" : "private scopes", value: String(stats.caseStudiesCount) },
+    { label: pt ? "pipelines CI" : "CI pipelines", value: `${stats.withCi}/${stats.total}` },
+    { label: pt ? "protocolos" : "protocols", value: String(stats.protocolsCount) },
+  ];
 
   return (
     <section id="lab" className="relative flex min-h-screen items-center overflow-hidden pt-24 pb-16">
+      <ConstellationBg />
+
       {/* Iluminação atmosférica cirúrgica */}
       <div
         className="pointer-events-none absolute -top-24 left-1/4 h-[480px] w-[620px] rounded-full bg-signal-emerald/[0.08] blur-[140px]"
@@ -41,22 +52,35 @@ export function HeroLab() {
             </h1>
 
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-300 sm:text-xl">
-              Engenharia de software orientada a{" "}
-              <strong className="font-semibold text-white">
-                contratos formais, baixa latência e cibersegurança por design
-              </strong>
-              . Sistemas construídos em C++20, Rust, Python e TypeScript sob TDD
-              hostil — rodando local sempre que o dado não precisa sair da máquina.
+              {pt ? (
+                <>
+                  Engenharia de software orientada a{" "}
+                  <strong className="font-semibold text-white">
+                    contratos formais, baixa latência e cibersegurança por design
+                  </strong>
+                  . Sistemas construídos em C++20, Rust, Python e TypeScript sob TDD
+                  hostil — rodando local sempre que o dado não precisa sair da máquina.
+                </>
+              ) : (
+                <>
+                  Software engineering driven by{" "}
+                  <strong className="font-semibold text-white">
+                    formal contracts, low latency, and security by design
+                  </strong>
+                  . Systems built in C++20, Rust, Python, and TypeScript under hostile
+                  TDD — local-first whenever data does not need to leave the machine.
+                </>
+              )}
             </p>
 
             {/* Ações principais + atalho Command Palette */}
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a
-                href="#protocolos"
+                href="#estudos"
                 className="inline-flex items-center gap-2 rounded-xl bg-signal-emerald px-5 py-3 font-display text-sm font-bold text-obsidian shadow-[0_0_32px_-8px_rgba(16,185,129,0.65)] transition hover:bg-emerald-400"
               >
-                <Icon name="shield" className="h-4 w-4" />
-                7 Protocolos AppSec
+                <Icon name="layers" className="h-4 w-4" />
+                {pt ? "Estudos & Arquiteturas" : "Case Studies & Scopes"}
               </a>
               <button
                 type="button"
@@ -82,12 +106,7 @@ export function HeroLab() {
 
             {/* Telemetria real do catálogo técnico */}
             <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-white/12 pt-8 sm:grid-cols-4">
-              {[
-                { label: "módulos MIT", value: String(stats.total) },
-                { label: "pipelines CI", value: `${stats.withCi}/${stats.total}` },
-                { label: "protocolos", value: String(stats.protocolsCount) },
-                { label: "arquitetura", value: "Local" },
-              ].map((stat) => (
+              {telemetry.map((stat) => (
                 <div key={stat.label}>
                   <dt className="font-mono text-[10px] uppercase tracking-[0.22em] text-slate-400">
                     {stat.label}
@@ -104,7 +123,11 @@ export function HeroLab() {
           <div className="min-w-0">
             <MatchingEngineCanvas />
             <p className="mt-3 flex items-center justify-between gap-4 px-1 font-mono text-[10px] text-slate-500">
-              <span>Simulação interativa: teste rajada, ordem tóxica (NaN/negativo) e Kill-Switch.</span>
+              <span>
+                {pt
+                  ? "Simulação interativa: teste rajada, ordem tóxica (NaN/negativo) e Kill-Switch."
+                  : "Interactive simulation: trigger burst, toxic order (NaN/negative), and Kill-Switch."}
+              </span>
               <span className="hidden shrink-0 whitespace-nowrap text-slate-400 sm:inline">C++20 / Rust / P-04</span>
             </p>
           </div>

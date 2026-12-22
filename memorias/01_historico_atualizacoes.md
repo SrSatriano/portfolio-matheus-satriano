@@ -1,5 +1,17 @@
 # Histórico de Atualizações — Portfólio Matheus Rodrigues Satriano
 
+## [2026-12-22 - PORTFOLIO-GOV-03] Síntese Benchmark (Dark/Light, PT/EN, Dossiês Privados, Radar 6 Eixos, Slide-Over Drawer & Atalhos)
+
+- **Arquivos Afetados:**
+  - Novos componentes: `components/ConstellationBg.tsx`, `components/TechMarquee.tsx`, `components/CaseStudiesSection.tsx`, `components/ProjectDrawer.tsx`, `components/CapabilityRadar.tsx`, `components/ShortcutsModal.tsx`
+  - Atualizados: `app/globals.css`, `app/page.tsx`, `components/LabContext.tsx`, `components/Nav.tsx`, `components/HeroLab.tsx`, `components/MatchingEngineCanvas.tsx`, `components/ProtocolWorkbench.tsx`, `components/EngineeringBento.tsx`, `components/ModuleRegistry.tsx`, `components/TechContact.tsx`, `components/CommandPalette.tsx`, `components/Footer.tsx`, `components/Icon.tsx`, `data/catalog.json`, `data/catalog.ts`, `lib/catalog-contract.ts`, `tests/security-and-catalog.test.ts`
+- **O que foi feito:**
+  - **Estudos de Caso Privados (`CaseStudiesSection.tsx` + `ProjectDrawer.tsx`):** 4 dossiês arquiteturais (`CS-01`..`CS-04`) com diagramas SVG de 5 estágios (`FIG. 01`..`FIG. 04`), seção explícita de *Desafio* e *Hardening*, badge `Private Core` e gaveta lateral slide-over sem expor links ou slugs de repositórios privados.
+  - **Tema Dark (`Obsidian`) / Light (`Swiss Technical Paper`) + Bilíngue `PT`/`EN`:** controles na barra superior e atalhos globais (`T` para tema, `L` para idioma, `?` para guia de atalhos, `Ctrl+K` para Command Palette), preservando consoles de código, canvas e diagramas como ilhas escuras de alto contraste (`.console-island`).
+  - **Visual & Interatividade Elevada:** fundo de constelação interativa no Hero (`ConstellationBg`), faixa contínua de stack (`TechMarquee`), **Radar de Capacidades em 6 Eixos (`CapabilityRadar`)** no Bento 7/5 + 5/7, comando `cases` no terminal interativo, **Ficha Técnica** e bloco de **Leituras & Referências Core** (*DDIA*, *Systems Performance*, *OWASP*, *C++ Concurrency in Action*).
+- **Validação:**
+  - `npm run verify`: `tsc --noEmit`, 9/9 testes passando (`case_studies`, `readings`, segurança P-02, privacidade e anti-comercial) e build estático em `129 kB` First Load JS.
+
 ## [2026-12-22 - PORTFOLIO-GOV-02] Redesign Precision Cyber-Quant Lab, Limpeza Comercial e Remoção de Framer Motion Stall
 
 - **Arquivos Afetados:**

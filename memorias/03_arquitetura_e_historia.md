@@ -5,7 +5,7 @@ Site estático interativo em **Next.js 14 (App Router, `output: "export"`)**, **
 
 ## 2. Arquitetura de Componentes & Estado
 ```text
-data/catalog.json (sincronizado com SrSatriano/SrSatriano -> 12 módulos MIT + 7 protocolos)
+data/catalog.json (sincronizado com SrSatriano/SrSatriano -> 12 módulos MIT + 4 escopos privados + 7 protocolos + 4 leituras)
         │
         ▼
 lib/security.ts         (allowlist URLs + serializeJsonLd anti-breakout)
@@ -15,13 +15,15 @@ lib/catalog-contract.ts (validateCatalogData + filterAndSortProjects)
 app/layout.tsx (CSP estática + Bricolage Grotesque / IBM Plex Sans / JetBrains Mono)
         │
         ▼
-LabProvider (Kill-Switch global, Burst/Toxic triggers, Command Palette ⌘K, Protocolo ativo)
-  ├── Nav + CommandPalette (Ctrl+K / ⌘K)
-  ├── HeroLab + MatchingEngineCanvas (Canvas 60 FPS + Risk Gatekeeper + Kill-Switch)
+LabProvider (Dark/Light [T], PT/EN [L], Kill-Switch, Burst/Toxic, Palette [⌘K], Shortcuts [?], ProjectDrawer)
+  ├── Nav + CommandPalette + ProjectDrawer + ShortcutsModal
+  ├── HeroLab (ConstellationBg + MatchingEngineCanvas 60 FPS + Risk Gatekeeper)
+  ├── TechMarquee (faixa infinita de stack core)
+  ├── CaseStudiesSection (4 dossiês Private Core com diagramas SVG 5 estágios -> ProjectDrawer)
   ├── ProtocolWorkbench (7 protocolos: Invariantes | Contrato & Código | Testes Hostis TDD)
-  ├── EngineeringBento (Shell interativo + Benchmark AVX-512 + Topologia 5 camadas)
-  ├── ModuleRegistry (12 módulos MIT curados com Spotlight, busca e filtros)
-  └── TechContact + Footer
+  ├── EngineeringBento (Shell interativo + Benchmark AVX-512 + CapabilityRadar 6 eixos + Topologia 5 camadas)
+  ├── ModuleRegistry (12 módulos MIT curados com Spotlight, filtros e inspeção no Drawer)
+  └── TechContact (Ficha Técnica + Leituras Core + Contato Direto) + Footer
 ```
 
 ## 3. Postura de Segurança Web (Protocolo P-02)

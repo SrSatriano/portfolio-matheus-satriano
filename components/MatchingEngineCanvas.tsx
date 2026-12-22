@@ -299,7 +299,7 @@ export function MatchingEngineCanvas() {
   }, [reduced, killSwitch]);
 
   return (
-    <div className="spotlight-card relative overflow-hidden rounded-2xl">
+    <div className="console-island spotlight-card relative overflow-hidden rounded-2xl">
       {/* Cabeçalho do Console */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-obsidian-100/80 px-4 py-3">
         <div className="flex items-center gap-2.5">

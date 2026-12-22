@@ -1,6 +1,7 @@
 "use client";
 
 import { Icon } from "@/components/Icon";
+import { useLab } from "@/components/LabContext";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import {
   LANG_COLORS,
@@ -20,6 +21,8 @@ import {
 import { useMemo, useState } from "react";
 
 export function ModuleRegistry() {
+  const { lang, openDrawer } = useLab();
+  const pt = lang === "pt";
   const [category, setCategory] = useState<CategoryId | "all">("all");
   const [onlyCi, setOnlyCi] = useState(false);
   const [query, setQuery] = useState("");
@@ -53,24 +56,39 @@ export function ModuleRegistry() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-signal-emerald">
-              03 // Open-Source System Registry
+              04 // Open-Source System Registry
             </p>
             <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
-              {stats.total} módulos técnicos curados.
+              {pt
+                ? `${stats.total} módulos técnicos curados.`
+                : `${stats.total} curated technical modules.`}
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-slate-400 sm:text-base">
-            Apenas engenharia aberta sob licença <strong className="text-white">MIT</strong>,
-            documentação em português e{" "}
-            <strong className="text-emerald-300">{stats.withCi} pipelines CI</strong>{" "}
-            rodando testes e benchmarks no GitHub Actions.
+            {pt ? (
+              <>
+                Apenas engenharia aberta sob licença <strong className="text-white">MIT</strong>,
+                documentação técnica e{" "}
+                <strong className="text-emerald-300">{stats.withCi} pipelines CI</strong>{" "}
+                rodando testes e benchmarks no GitHub Actions.
+              </>
+            ) : (
+              <>
+                Pure open-source engineering under <strong className="text-white">MIT</strong>{" "}
+                license, reproducible documentation, and{" "}
+                <strong className="text-emerald-300">{stats.withCi} CI pipelines</strong>{" "}
+                running tests and benchmarks on GitHub Actions.
+              </>
+            )}
           </p>
         </div>
 
         {/* Barra de controle minimalista */}
         <div className="mt-10 flex flex-col gap-3 rounded-2xl border border-white/10 bg-obsidian-50/85 p-3.5 backdrop-blur-xl lg:flex-row lg:items-center">
           <label className="relative flex-1">
-            <span className="sr-only">Filtrar módulos técnicos</span>
+            <span className="sr-only">
+              {pt ? "Filtrar módulos técnicos" : "Filter technical modules"}
+            </span>
             <Icon
               name="search"
               className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
@@ -80,7 +98,11 @@ export function ModuleRegistry() {
               maxLength={MAX_SEARCH_LENGTH}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Filtrar por tecnologia ou domínio (ex.: C++20, AVX-512, Rust, eBPF, Ollama, B3)"
+              placeholder={
+                pt
+                  ? "Filtrar por tecnologia ou domínio (ex.: C++20, AVX-512, Rust, eBPF, Ollama, B3)"
+                  : "Filter by tech or domain (e.g., C++20, AVX-512, Rust, eBPF, Ollama, B3)"
+              }
               className="w-full rounded-xl border border-white/10 bg-obsidian py-2.5 pl-10 pr-4 font-mono text-xs text-white placeholder:text-slate-500 focus:border-signal-emerald/60 focus:outline-none"
             />
           </label>
@@ -92,11 +114,11 @@ export function ModuleRegistry() {
               aria-pressed={category === "all"}
               className={`rounded-xl px-3 py-2 font-mono text-[11px] transition ${
                 category === "all"
-                  ? "bg-white font-bold text-obsidian"
+                  ? "bg-signal-emerald font-bold text-obsidian"
                   : "border border-white/10 text-slate-400 hover:text-white"
               }`}
             >
-              Todos ({projects.length})
+              {pt ? `Todos (${projects.length})` : `All (${projects.length})`}
             </button>
 
             {categories.map((c) => {
@@ -130,11 +152,11 @@ export function ModuleRegistry() {
                   : "border-white/10 text-slate-400 hover:text-white"
               }`}
             >
-              CI verde
+              {pt ? "CI verde" : "CI Active"}
             </button>
 
             <label className="sr-only" htmlFor="module-sort">
-              Ordenar módulos
+              {pt ? "Ordenar módulos" : "Sort modules"}
             </label>
             <select
               id="module-sort"
@@ -142,7 +164,7 @@ export function ModuleRegistry() {
               onChange={(e) => setSort(e.target.value as ProjectSort)}
               className="rounded-xl border border-white/10 bg-obsidian px-3 py-2 font-mono text-[11px] text-slate-300"
             >
-              <option value="relevance">Relevância</option>
+              <option value="relevance">{pt ? "Relevância" : "Relevance"}</option>
               <option value="alpha">A–Z</option>
             </select>
           </div>
@@ -150,11 +172,13 @@ export function ModuleRegistry() {
 
         <div className="mt-4 flex items-center justify-between px-1 font-mono text-xs text-slate-500" aria-live="polite">
           <span>
-            Exibindo {filtered.length} de {projects.length} módulos MIT
+            {pt
+              ? `Exibindo ${filtered.length} de ${projects.length} módulos MIT`
+              : `Showing ${filtered.length} of ${projects.length} MIT modules`}
           </span>
           {dirty && (
             <button type="button" onClick={clear} className="text-signal-emerald hover:underline">
-              limpar filtros
+              {pt ? "limpar filtros" : "clear filters"}
             </button>
           )}
         </div>
@@ -199,9 +223,13 @@ export function ModuleRegistry() {
                 </div>
 
                 <h3 className="mt-4 font-display text-xl font-bold text-white transition group-hover:text-emerald-300">
-                  <a href={url} target="_blank" rel="noopener noreferrer">
+                  <button
+                    type="button"
+                    onClick={() => openDrawer({ kind: "module", data: p })}
+                    className="text-left"
+                  >
                     {p.title}
-                  </a>
+                  </button>
                 </h3>
                 <p className="mt-0.5 truncate font-mono text-[11px] text-slate-500">
                   SrSatriano/{p.name}
@@ -244,7 +272,15 @@ export function ModuleRegistry() {
                       ))}
                   </div>
 
-                  <div className="mt-4 flex items-center gap-4 border-t border-white/10 pt-3 font-mono text-[11px]">
+                  <div className="mt-4 flex items-center gap-3.5 border-t border-white/10 pt-3 font-mono text-[11px]">
+                    <button
+                      type="button"
+                      onClick={() => openDrawer({ kind: "module", data: p })}
+                      className="inline-flex items-center gap-1.5 font-semibold text-emerald-300 transition hover:text-white"
+                    >
+                      <Icon name="eye" className="h-3.5 w-3.5" />
+                      {pt ? "Inspecionar" : "Inspect"}
+                    </button>
                     <a
                       href={url}
                       target="_blank"
@@ -252,16 +288,7 @@ export function ModuleRegistry() {
                       className="inline-flex items-center gap-1.5 text-slate-300 transition hover:text-white"
                     >
                       <Icon name="github" className="h-3.5 w-3.5" />
-                      Código
-                    </a>
-                    <a
-                      href={`${url}#readme`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-slate-400 transition hover:text-white"
-                    >
-                      <Icon name="book" className="h-3.5 w-3.5" />
-                      README
+                      {pt ? "Código" : "Code"}
                     </a>
                     {ci ? (
                       <a
@@ -271,7 +298,7 @@ export function ModuleRegistry() {
                         className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-signal-emerald/40 bg-signal-emerald/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-300 transition hover:bg-signal-emerald/20"
                       >
                         <span className="h-1.5 w-1.5 rounded-full bg-signal-emerald" aria-hidden />
-                        CI Actions ↗
+                        CI ↗
                       </a>
                     ) : (
                       <span className="ml-auto text-[10px] uppercase tracking-wider text-slate-500">
@@ -288,14 +315,16 @@ export function ModuleRegistry() {
         {filtered.length === 0 && (
           <div className="mt-6 rounded-2xl border border-dashed border-white/15 p-10 text-center">
             <p className="font-mono text-sm text-slate-300">
-              Nenhum módulo encontrado com esses filtros.
+              {pt
+                ? "Nenhum módulo encontrado com esses filtros."
+                : "No modules match the active filters."}
             </p>
             <button
               type="button"
               onClick={clear}
               className="mt-3 font-mono text-xs text-signal-emerald hover:underline"
             >
-              limpar filtros
+              {pt ? "limpar filtros" : "clear filters"}
             </button>
           </div>
         )}

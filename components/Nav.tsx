@@ -6,16 +6,18 @@ import { profile } from "@/data/projects";
 import { safeExternalUrl } from "@/lib/security";
 import { useEffect, useState } from "react";
 
-const links = [
-  { href: "#lab", label: "Lab" },
-  { href: "#protocolos", label: "Protocolos" },
-  { href: "#arquitetura", label: "Arquitetura" },
-  { href: "#modulos", label: "Módulos" },
-  { href: "#contato", label: "Contato" },
+const LINKS = [
+  { href: "#lab", pt: "Lab", en: "Lab" },
+  { href: "#estudos", pt: "Estudos", en: "Cases" },
+  { href: "#protocolos", pt: "Protocolos", en: "Protocols" },
+  { href: "#arquitetura", pt: "Arquitetura", en: "Architecture" },
+  { href: "#modulos", pt: "Módulos", en: "Modules" },
+  { href: "#contato", pt: "Contato", en: "Contact" },
 ];
 
 export function Nav() {
-  const { killSwitch, setPaletteOpen } = useLab();
+  const { killSwitch, setPaletteOpen, theme, toggleTheme, lang, toggleLang } = useLab();
+  const pt = lang === "pt";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -34,12 +36,12 @@ export function Nav() {
       }`}
     >
       <nav
-        aria-label="Principal"
-        className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5"
+        aria-label={pt ? "Principal" : "Primary"}
+        className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-6 py-3.5"
       >
         <a
           href="#lab"
-          className="flex items-center gap-3 font-display text-base font-extrabold tracking-tight text-white"
+          className="flex shrink-0 items-center gap-3 font-display text-base font-extrabold tracking-tight text-white"
         >
           <span>
             MRS<span className="text-signal-emerald">.</span>
@@ -61,28 +63,58 @@ export function Nav() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-7 md:flex">
-          {links.map((l) => (
+        <ul className="hidden items-center gap-6 lg:flex">
+          {LINKS.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 className="font-mono text-xs uppercase tracking-wider text-slate-400 transition hover:text-white"
               >
-                {l.label}
+                {pt ? l.pt : l.en}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label={pt ? "Mudar idioma para inglês (L)" : "Switch language to Portuguese (L)"}
+            title={pt ? "Alternar PT / EN (atalho L)" : "Toggle PT / EN (shortcut L)"}
+            className="inline-flex h-8 items-center rounded-lg border border-white/12 bg-obsidian-100/90 px-2.5 font-mono text-[11px] font-bold uppercase tracking-wider text-slate-300 transition hover:border-signal-emerald/55 hover:text-white"
+          >
+            <span className={pt ? "text-emerald-300" : "text-slate-500"}>PT</span>
+            <span className="mx-1 text-slate-500">/</span>
+            <span className={!pt ? "text-emerald-300" : "text-slate-500"}>EN</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={
+              theme === "dark"
+                ? pt
+                  ? "Ativar tema claro (T)"
+                  : "Switch to light theme (T)"
+                : pt
+                  ? "Ativar tema escuro (T)"
+                  : "Switch to dark theme (T)"
+            }
+            title={pt ? "Alternar tema Dark / Light (atalho T)" : "Toggle Dark / Light theme (shortcut T)"}
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/12 bg-obsidian-100/90 text-slate-300 transition hover:border-signal-emerald/55 hover:text-emerald-300"
+          >
+            <Icon name={theme === "dark" ? "sun" : "moon"} className="h-3.5 w-3.5" />
+          </button>
+
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            aria-label="Abrir Command Palette"
-            className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-obsidian-100/90 px-3 py-1.5 font-mono text-xs text-slate-300 transition hover:border-signal-emerald/55 hover:text-white"
+            aria-label={pt ? "Abrir Command Palette" : "Open Command Palette"}
+            className="inline-flex h-8 items-center gap-2 rounded-lg border border-white/12 bg-obsidian-100/90 px-2.5 font-mono text-xs text-slate-300 transition hover:border-signal-emerald/55 hover:text-white"
           >
             <Icon name="search" className="h-3.5 w-3.5 text-slate-400" />
-            <span className="hidden sm:inline">Buscar</span>
+            <span className="hidden sm:inline">{pt ? "Buscar" : "Search"}</span>
             <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 text-[10px] text-slate-400">
               ⌘K
             </kbd>
@@ -92,36 +124,36 @@ export function Nav() {
             href={safeExternalUrl(profile.github)}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-lg border border-signal-emerald/40 bg-signal-emerald/10 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-signal-emerald/20 sm:inline-flex"
+            className="hidden h-8 items-center rounded-lg border border-signal-emerald/40 bg-signal-emerald/10 px-3 font-mono text-xs font-semibold text-emerald-300 transition hover:bg-signal-emerald/20 sm:inline-flex"
           >
             GitHub
           </a>
 
           <button
             type="button"
-            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-lg border border-white/15 md:hidden"
+            className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 rounded-lg border border-white/15 text-white lg:hidden"
             aria-expanded={open}
-            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-label={open ? (pt ? "Fechar menu" : "Close menu") : pt ? "Abrir menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
-            <span className={`h-0.5 w-4 bg-white transition ${open ? "translate-y-2 rotate-45" : ""}`} />
-            <span className={`h-0.5 w-4 bg-white transition ${open ? "opacity-0" : ""}`} />
-            <span className={`h-0.5 w-4 bg-white transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
+            <span className={`h-0.5 w-4 bg-current transition ${open ? "translate-y-2 rotate-45" : ""}`} />
+            <span className={`h-0.5 w-4 bg-current transition ${open ? "opacity-0" : ""}`} />
+            <span className={`h-0.5 w-4 bg-current transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
           </button>
         </div>
       </nav>
 
       {open && (
-        <div className="border-t border-white/10 bg-obsidian/95 md:hidden">
+        <div className="border-t border-white/10 bg-obsidian/95 lg:hidden">
           <ul className="flex flex-col gap-1 px-6 py-5">
-            {links.map((l) => (
+            {LINKS.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
                   className="block py-2.5 font-display text-base font-semibold text-white"
                 >
-                  {l.label}
+                  {pt ? l.pt : l.en}
                 </a>
               </li>
             ))}

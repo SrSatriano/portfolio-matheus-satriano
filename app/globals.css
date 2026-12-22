@@ -3,14 +3,39 @@
 @tailwind utilities;
 
 :root {
-  --bg-obsidian: #040508;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --bg-page: #040508;
+  --bg-surface: #090b10;
+  --bg-elevated: #0e1118;
+  --text-strong: #f8fafc;
+  --text-body: #cbd5e1;
+  --text-muted: #8592a6;
+  --hairline: rgba(255, 255, 255, 0.085);
+  --hairline-strong: rgba(255, 255, 255, 0.17);
+  --grid-line: rgba(255, 255, 255, 0.028);
+  --card-bg-top: rgba(14, 17, 24, 0.92);
+  --card-bg-bot: rgba(9, 11, 16, 0.97);
+  --card-shadow: 0 24px 60px -36px rgba(0, 0, 0, 0.92);
+}
+
+/* Tema Claro: Swiss Technical Paper (alto contraste editorial) */
+html[data-theme="light"] {
+  --bg-page: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef2f6;
+  --text-strong: #090d16;
+  --text-body: #2d3748;
+  --text-muted: #526074;
+  --hairline: rgba(15, 23, 42, 0.11);
+  --hairline-strong: rgba(15, 23, 42, 0.24);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --card-bg-top: rgba(255, 255, 255, 0.96);
+  --card-bg-bot: rgba(248, 250, 252, 0.98);
+  --card-shadow: 0 20px 50px -30px rgba(15, 23, 42, 0.16);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-page);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -20,10 +45,11 @@ html {
 }
 
 body {
-  @apply bg-obsidian text-slate-200 antialiased overflow-x-hidden;
+  background-color: var(--bg-page);
+  color: var(--text-body);
+  @apply antialiased overflow-x-hidden;
 }
 
-/* Grade de engenharia arquitetural + atmosfera profunda */
 body::before {
   content: "";
   position: fixed;
@@ -33,9 +59,136 @@ body::before {
   background-image:
     radial-gradient(ellipse 65% 45% at 50% -10%, rgba(16, 185, 129, 0.085), transparent 70%),
     radial-gradient(ellipse 40% 35% at 88% 15%, rgba(56, 189, 248, 0.055), transparent 70%),
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+}
+
+/* Mapeamento adaptativo para modo claro sobre utilitários dark-first */
+html[data-theme="light"] .text-white {
+  color: #090d16 !important;
+}
+html[data-theme="light"] .text-slate-200,
+html[data-theme="light"] .text-slate-300 {
+  color: #273244 !important;
+}
+html[data-theme="light"] .text-slate-400 {
+  color: #4b5a70 !important;
+}
+html[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+html[data-theme="light"] .bg-obsidian\/88,
+html[data-theme="light"] header {
+  background-color: rgba(248, 250, 252, 0.97) !important;
+}
+html[data-theme="light"] .bg-obsidian,
+html[data-theme="light"] .bg-obsidian\/95,
+html[data-theme="light"] .bg-obsidian\/90,
+html[data-theme="light"] .bg-obsidian\/85,
+html[data-theme="light"] .bg-obsidian\/80,
+html[data-theme="light"] .bg-obsidian\/75 {
+  background-color: rgba(244, 246, 249, 0.96) !important;
+}
+html[data-theme="light"] .from-obsidian\/90 {
+  --tw-gradient-from: rgba(244, 246, 249, 0.92) var(--tw-gradient-from-position) !important;
+}
+html[data-theme="light"] .bg-obsidian-50,
+html[data-theme="light"] .bg-obsidian-50\/90,
+html[data-theme="light"] .bg-obsidian-50\/85,
+html[data-theme="light"] .bg-obsidian-50\/70,
+html[data-theme="light"] .bg-obsidian-50\/60 {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+}
+html[data-theme="light"] .bg-obsidian-100,
+html[data-theme="light"] .bg-obsidian-100\/90,
+html[data-theme="light"] .bg-obsidian-100\/85,
+html[data-theme="light"] .bg-obsidian-100\/80,
+html[data-theme="light"] .bg-obsidian-100\/70,
+html[data-theme="light"] .bg-obsidian-100\/60 {
+  background-color: rgba(238, 242, 246, 0.94) !important;
+}
+html[data-theme="light"] .bg-white\/\[0\.03\],
+html[data-theme="light"] .bg-white\/\[0\.04\],
+html[data-theme="light"] .bg-white\/\[0\.05\],
+html[data-theme="light"] .bg-white\/\[0\.06\] {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+}
+html[data-theme="light"] .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.09) !important;
+}
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/12,
+html[data-theme="light"] .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.13) !important;
+}
+html[data-theme="light"] .divide-white\/10 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(15, 23, 42, 0.11) !important;
+}
+html[data-theme="light"] .text-emerald-300,
+html[data-theme="light"] .text-emerald-200 {
+  color: #047857 !important;
+}
+html[data-theme="light"] .text-amber-200,
+html[data-theme="light"] .text-amber-300 {
+  color: #b45309 !important;
+}
+html[data-theme="light"] .text-sky-200 {
+  color: #0369a1 !important;
+}
+html[data-theme="light"] .text-rose-200,
+html[data-theme="light"] .text-rose-300 {
+  color: #be123c !important;
+}
+/* Mantém consoles de código e canvas sempre escuros como ilhas de alto contraste (estilo Rayanne/Thiago) */
+html[data-theme="light"] .console-island {
+  background-color: #06080d !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(15, 23, 42, 0.2) !important;
+}
+html[data-theme="light"] .console-island .text-white {
+  color: #f8fafc !important;
+}
+html[data-theme="light"] .console-island .text-slate-300,
+html[data-theme="light"] .console-island .text-slate-200 {
+  color: #cbd5e1 !important;
+}
+html[data-theme="light"] .console-island .text-slate-400,
+html[data-theme="light"] .console-island .text-slate-500 {
+  color: #94a3b8 !important;
+}
+html[data-theme="light"] .console-island .text-emerald-300,
+html[data-theme="light"] .console-island .text-emerald-200 {
+  color: #34d399 !important;
+}
+html[data-theme="light"] .console-island .text-amber-200,
+html[data-theme="light"] .console-island .text-amber-300 {
+  color: #fbbf24 !important;
+}
+html[data-theme="light"] .console-island .text-sky-200 {
+  color: #7dd3fc !important;
+}
+html[data-theme="light"] .console-island .text-rose-200,
+html[data-theme="light"] .console-island .text-rose-300 {
+  color: #fda4af !important;
+}
+html[data-theme="light"] .console-island .border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme="light"] .console-island .bg-white\/\[0\.04\],
+html[data-theme="light"] .console-island .bg-white\/\[0\.06\] {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+html[data-theme="light"] .console-island .divide-white\/10 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+html[data-theme="light"] .console-island .bg-obsidian,
+html[data-theme="light"] .console-island .bg-obsidian\/90,
+html[data-theme="light"] .console-island .bg-obsidian-50\/90,
+html[data-theme="light"] .console-island .bg-obsidian-100\/80,
+html[data-theme="light"] .console-island .bg-obsidian-100\/70,
+html[data-theme="light"] .console-island .bg-obsidian-100\/60 {
+  background-color: rgba(10, 13, 20, 0.96) !important;
 }
 
 ::selection {
@@ -44,20 +197,19 @@ body::before {
 }
 
 :focus-visible {
-  outline: 2px solid rgba(16, 185, 129, 0.75);
+  outline: 2px solid rgba(16, 185, 129, 0.8);
   outline-offset: 2px;
 }
 
 @layer utilities {
-  /* Mouse-tracking Spotlight Card (estilo Linear/Vercel sem re-render React) */
   .spotlight-card {
     position: relative;
-    background: linear-gradient(180deg, rgba(14, 17, 24, 0.92) 0%, rgba(9, 11, 16, 0.96) 100%);
+    background: linear-gradient(180deg, var(--card-bg-top) 0%, var(--card-bg-bot) 100%);
     border: 1px solid var(--hairline);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 24px 60px -36px rgba(0, 0, 0, 0.9);
-    transition: border-color 0.25s ease, transform 0.25s ease;
+      var(--card-shadow);
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.3s ease;
   }
 
   .spotlight-card::before {
@@ -70,7 +222,7 @@ body::before {
     transition: opacity 0.3s ease;
     background: radial-gradient(
       420px circle at var(--mx, 50%) var(--my, 50%),
-      var(--spot-color, rgba(16, 185, 129, 0.11)),
+      var(--spot-color, rgba(16, 185, 129, 0.12)),
       transparent 65%
     );
   }
@@ -85,7 +237,14 @@ body::before {
   }
 
   .text-gradient-precision {
-    background: linear-gradient(100deg, #ffffff 10%, #d1fae5 55%, #34d399 100%);
+    background: linear-gradient(100deg, #ffffff 8%, #a7f3d0 52%, #10b981 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  html[data-theme="light"] .text-gradient-precision {
+    background: linear-gradient(100deg, #090d16 5%, #047857 58%, #0284c7 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -95,14 +254,39 @@ body::before {
     background: linear-gradient(
       90deg,
       transparent 0%,
-      rgba(255, 255, 255, 0.12) 20%,
-      rgba(16, 185, 129, 0.25) 50%,
-      rgba(255, 255, 255, 0.12) 80%,
+      var(--hairline-strong) 20%,
+      rgba(16, 185, 129, 0.32) 50%,
+      var(--hairline-strong) 80%,
       transparent 100%
     );
   }
 
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 32s linear infinite;
+  }
+
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
   .film-grain {
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }

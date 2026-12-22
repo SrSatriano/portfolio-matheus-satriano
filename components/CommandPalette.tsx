@@ -2,7 +2,7 @@
 
 import { Icon } from "@/components/Icon";
 import { useLab } from "@/components/LabContext";
-import { projects, protocols, repoUrl } from "@/data/catalog";
+import { caseStudies, projects, protocols } from "@/data/catalog";
 import { profile } from "@/data/projects";
 import { MAX_SEARCH_LENGTH, normalizeSearchText } from "@/lib/catalog-contract";
 import { safeExternalUrl } from "@/lib/security";
@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 type PaletteItem = {
   id: string;
-  group: "Ações do Lab" | "Protocolos AppSec" | "Módulos Open-Source";
+  group: string;
   title: string;
   subtitle: string;
   badge: string;
@@ -21,12 +21,18 @@ export function CommandPalette() {
   const {
     paletteOpen,
     setPaletteOpen,
+    theme,
+    toggleTheme,
+    lang,
+    toggleLang,
     killSwitch,
     toggleKillSwitch,
     triggerBurst,
     triggerToxic,
     focusProtocol,
+    openDrawer,
   } = useLab();
+  const pt = lang === "pt";
 
   const [query, setQuery] = useState("");
   const [cursor, setCursor] = useState(0);
@@ -43,10 +49,41 @@ export function CommandPalette() {
   const items = useMemo<PaletteItem[]>(() => {
     const actions: PaletteItem[] = [
       {
+        id: "act-theme",
+        group: pt ? "Ações do Lab" : "Lab Actions",
+        title:
+          theme === "dark"
+            ? pt
+              ? "Ativar Tema Claro (Swiss Technical Paper)"
+              : "Switch to Light Theme (Swiss Technical Paper)"
+            : pt
+              ? "Ativar Tema Escuro (Obsidian Cyber-Quant)"
+              : "Switch to Dark Theme (Obsidian Cyber-Quant)",
+        subtitle: pt ? "Atalho rápido: tecla T" : "Quick shortcut: key T",
+        badge: theme === "dark" ? "LIGHT" : "DARK",
+        run: () => toggleTheme(),
+      },
+      {
+        id: "act-lang",
+        group: pt ? "Ações do Lab" : "Lab Actions",
+        title: pt ? "Mudar Idioma para English (EN)" : "Switch Language to Português (PT)",
+        subtitle: pt ? "Atalho rápido: tecla L" : "Quick shortcut: key L",
+        badge: pt ? "EN" : "PT",
+        run: () => toggleLang(),
+      },
+      {
         id: "act-kill",
-        group: "Ações do Lab",
-        title: killSwitch ? "Desarmar Kill-Switch (Retomar Motor)" : "Acionar Kill-Switch (Fail-Closed)",
-        subtitle: "Alterna estado de emergência do Matching Engine no Hero",
+        group: pt ? "Ações do Lab" : "Lab Actions",
+        title: killSwitch
+          ? pt
+            ? "Desarmar Kill-Switch (Retomar Motor)"
+            : "Disarm Kill-Switch (Resume Engine)"
+          : pt
+            ? "Acionar Kill-Switch (Fail-Closed)"
+            : "Engage Kill-Switch (Fail-Closed)",
+        subtitle: pt
+          ? "Alterna estado de emergência do Matching Engine no Hero"
+          : "Toggles emergency fail-closed state of the Hero Matching Engine",
         badge: killSwitch ? "RE-ARM" : "HALT",
         run: () => {
           toggleKillSwitch();
@@ -55,9 +92,13 @@ export function CommandPalette() {
       },
       {
         id: "act-toxic",
-        group: "Ações do Lab",
-        title: "Injetar Ordem Tóxica (Simular Ataque)",
-        subtitle: "Testa bloqueio do Risk Gatekeeper (NaN / Fat-Finger)",
+        group: pt ? "Ações do Lab" : "Lab Actions",
+        title: pt
+          ? "Injetar Ordem Tóxica (Simular Ataque)"
+          : "Inject Toxic Order (Attack Simulation)",
+        subtitle: pt
+          ? "Testa bloqueio do Risk Gatekeeper (NaN / Fat-Finger)"
+          : "Tests Risk Gatekeeper blocking (NaN / Fat-Finger)",
         badge: "ABUSE",
         run: () => {
           triggerToxic();
@@ -66,9 +107,11 @@ export function CommandPalette() {
       },
       {
         id: "act-burst",
-        group: "Ações do Lab",
-        title: "Disparar Rajada +500 ord/s",
-        subtitle: "Injeta pico de throughput no simulador de microestrutura",
+        group: pt ? "Ações do Lab" : "Lab Actions",
+        title: pt ? "Disparar Rajada +500 ord/s" : "Trigger +500 ord/s Burst",
+        subtitle: pt
+          ? "Injeta pico de throughput no simulador de microestrutura"
+          : "Injects throughput spike into the microstructure simulator",
         badge: "BENCH",
         run: () => {
           triggerBurst();
@@ -77,17 +120,26 @@ export function CommandPalette() {
       },
       {
         id: "act-gh",
-        group: "Ações do Lab",
-        title: "Abrir perfil GitHub @SrSatriano",
+        group: pt ? "Ações do Lab" : "Lab Actions",
+        title: pt ? "Abrir perfil GitHub @SrSatriano" : "Open GitHub Profile @SrSatriano",
         subtitle: profile.github,
         badge: "EXTERNAL",
         run: () => window.open(safeExternalUrl(profile.github), "_blank", "noopener,noreferrer"),
       },
     ];
 
+    const caseItems: PaletteItem[] = caseStudies.map((cs) => ({
+      id: `case-${cs.id}`,
+      group: pt ? "Dossiês Privados (Escopo)" : "Private Core Scopes",
+      title: `${cs.code} · ${cs.title}`,
+      subtitle: `${cs.domain} · ${cs.metrics.join(" · ")}`,
+      badge: "PRIVATE SCOPE",
+      run: () => openDrawer({ kind: "case-study", data: cs }),
+    }));
+
     const protoItems: PaletteItem[] = protocols.map((p) => ({
       id: `proto-${p.id}`,
-      group: "Protocolos AppSec",
+      group: pt ? "Protocolos AppSec" : "AppSec Protocols",
       title: `${p.code} · ${p.title}`,
       subtitle: p.standard,
       badge: p.snippetTitle,
@@ -96,14 +148,14 @@ export function CommandPalette() {
 
     const repoItems: PaletteItem[] = projects.map((p) => ({
       id: `repo-${p.name}`,
-      group: "Módulos Open-Source",
+      group: pt ? "Módulos Open-Source (MIT)" : "Open-Source Modules (MIT)",
       title: p.title,
       subtitle: `${p.lang} · ${p.metric ?? p.stack.slice(0, 3).join(" / ")}`,
       badge: p.ci ? "CI" : "MIT",
-      run: () => window.open(repoUrl(p.name), "_blank", "noopener,noreferrer"),
+      run: () => openDrawer({ kind: "module", data: p }),
     }));
 
-    const all = [...actions, ...protoItems, ...repoItems];
+    const all = [...actions, ...caseItems, ...protoItems, ...repoItems];
     const q = normalizeSearchText(query);
     if (!q) return all;
     const terms = q.split(/\s+/).filter(Boolean);
@@ -111,7 +163,19 @@ export function CommandPalette() {
       const hay = normalizeSearchText(`${it.title} ${it.subtitle} ${it.badge} ${it.group}`);
       return terms.every((t) => hay.includes(t));
     });
-  }, [query, killSwitch, toggleKillSwitch, triggerBurst, triggerToxic, focusProtocol]);
+  }, [
+    query,
+    pt,
+    theme,
+    toggleTheme,
+    toggleLang,
+    killSwitch,
+    toggleKillSwitch,
+    triggerBurst,
+    triggerToxic,
+    focusProtocol,
+    openDrawer,
+  ]);
 
   useEffect(() => {
     setCursor(0);
@@ -161,7 +225,11 @@ export function CommandPalette() {
             maxLength={MAX_SEARCH_LENGTH}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Digite um módulo (C++, Rust, eBPF), protocolo (P-04) ou ação (kill-switch)..."
+            placeholder={
+              pt
+                ? "Buscar dossiê (CS-01), módulo (C++, Rust, eBPF), protocolo (P-04) ou ação..."
+                : "Search case study (CS-01), module (C++, Rust, eBPF), protocol (P-04), or action..."
+            }
             className="w-full bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
           />
           <button
@@ -176,7 +244,7 @@ export function CommandPalette() {
         <div className="max-h-[55vh] overflow-y-auto p-2">
           {items.length === 0 ? (
             <p className="py-10 text-center font-mono text-xs text-slate-500">
-              Nenhum resultado para &ldquo;{query}&rdquo;.
+              {pt ? `Nenhum resultado para "${query}".` : `No results for "${query}".`}
             </p>
           ) : (
             <ul className="space-y-1">
@@ -213,8 +281,14 @@ export function CommandPalette() {
         </div>
 
         <div className="flex items-center justify-between border-t border-white/10 bg-obsidian px-4 py-2 font-mono text-[10px] text-slate-500">
-          <span>↑↓ navegar · Enter executar · Esc fechar</span>
-          <span>{items.length} comandos</span>
+          <span>
+            {pt
+              ? "↑↓ navegar · Enter executar · Esc fechar"
+              : "↑↓ navigate · Enter run · Esc close"}
+          </span>
+          <span>
+            {items.length} {pt ? "comandos" : "commands"}
+          </span>
         </div>
       </div>
     </div>

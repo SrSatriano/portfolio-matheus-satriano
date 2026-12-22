@@ -1,16 +1,27 @@
 import raw from "./catalog.json";
 import {
   validateCatalogData,
+  type CaseStudy,
   type Category,
   type CategoryId,
   type IconName,
   type PipelinePhase,
   type Project,
   type Protocol,
+  type ReadingItem,
 } from "@/lib/catalog-contract";
 import { safeExternalUrl } from "@/lib/security";
 
-export type { Category, CategoryId, IconName, PipelinePhase, Project, Protocol };
+export type {
+  CaseStudy,
+  Category,
+  CategoryId,
+  IconName,
+  PipelinePhase,
+  Project,
+  Protocol,
+  ReadingItem,
+};
 
 const catalog = validateCatalogData(raw);
 
@@ -20,6 +31,8 @@ export const categories = catalog.categories;
 export const projects = catalog.projects;
 export const protocols = catalog.protocols;
 export const pipeline = catalog.pipeline;
+export const caseStudies = catalog.case_studies ?? [];
+export const readings = catalog.readings ?? [];
 
 export const categoryById = Object.fromEntries(
   categories.map((c) => [c.id, c])
@@ -68,6 +81,7 @@ function computeStats() {
 
   return {
     total: projects.length,
+    caseStudiesCount: caseStudies.length,
     categories: categories.length,
     protocolsCount: protocols.length,
     withCi: projects.filter((p) => Boolean(p.ci)).length,

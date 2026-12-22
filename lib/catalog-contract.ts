@@ -1,6 +1,6 @@
 /**
  * Contratos tipados, validação estrutural e motor de busca/filtro
- * para o catálogo técnico curado (12 módulos MIT + 7 protocolos AppSec).
+ * para o catálogo técnico (12 módulos MIT + 7 protocolos AppSec + 4 case studies privados).
  */
 import { isSafeExternalUrl } from "./security";
 
@@ -70,6 +70,35 @@ export type PipelinePhase = {
   detail: string;
 };
 
+export type CaseStudy = {
+  id: string;
+  fig: string;
+  code: string;
+  domain: string;
+  title: string;
+  visibility: string;
+  accent: string;
+  summary: string;
+  summaryEn: string;
+  challenge: string;
+  challengeEn: string;
+  architecture: string;
+  architectureEn: string;
+  hardening: string[];
+  hardeningEn: string[];
+  metrics: string[];
+  stack: string[];
+  diagramNodes: string[];
+};
+
+export type ReadingItem = {
+  title: string;
+  author: string;
+  tag: string;
+  note: string;
+  noteEn: string;
+};
+
 export type Catalog = {
   owner: string;
   updated: string;
@@ -77,6 +106,8 @@ export type Catalog = {
   projects: Project[];
   protocols: Protocol[];
   pipeline: PipelinePhase[];
+  case_studies: CaseStudy[];
+  readings: ReadingItem[];
 };
 
 export type ProjectSort = "relevance" | "alpha";

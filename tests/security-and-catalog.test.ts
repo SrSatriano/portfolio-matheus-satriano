@@ -70,12 +70,16 @@ describe("Segurança Web (Protocolo P-02 — Zero Trust)", () => {
 });
 
 describe("Privacidade, Contratos e Ausência de Conteúdo Comercial", () => {
-  it("valida o catalog.json com 12 módulos MIT, 7 protocolos e 5 fases", () => {
+  it("valida o catalog.json com 12 módulos MIT, 7 protocolos, 5 fases, 4 dossiês privados e 4 leituras", () => {
     const validated = validateCatalogData(catalogJson);
     assert.equal(validated.projects.length, 12);
     assert.equal(validated.protocols.length, 7);
     assert.equal(validated.pipeline.length, 5);
+    assert.equal(validated.case_studies.length, 4);
+    assert.equal(validated.readings.length, 4);
     assert.ok(validated.projects.every((p) => p.license === "MIT"));
+    assert.ok(validated.case_studies.every((c) => c.visibility === "Private Core"));
+    assert.ok(validated.case_studies.every((c) => c.diagramNodes.length === 5));
   });
 
   it("garante que nenhum repositório privado pessoal nem termo comercial esteja no catálogo", () => {

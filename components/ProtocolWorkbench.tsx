@@ -8,14 +8,15 @@ import { useMemo, useState } from "react";
 
 type InspectorTab = "invariants" | "contract" | "abuse";
 
-const INSPECTOR_TABS: Array<{ id: InspectorTab; label: string; icon: string }> = [
-  { id: "invariants", label: "01 · Invariantes", icon: "shield" },
-  { id: "contract", label: "02 · Contrato & Código", icon: "terminal" },
-  { id: "abuse", label: "03 · Testes Hostis (TDD)", icon: "lock" },
+const INSPECTOR_TABS: Array<{ id: InspectorTab; pt: string; en: string; icon: string }> = [
+  { id: "invariants", pt: "01 · Invariantes", en: "01 · Invariants", icon: "shield" },
+  { id: "contract", pt: "02 · Contrato & Código", en: "02 · Contract & Code", icon: "terminal" },
+  { id: "abuse", pt: "03 · Testes Hostis (TDD)", en: "03 · Hostile Tests (TDD)", icon: "lock" },
 ];
 
 export function ProtocolWorkbench() {
-  const { activeProtocolId, setActiveProtocolId } = useLab();
+  const { activeProtocolId, setActiveProtocolId, lang } = useLab();
+  const pt = lang === "pt";
   const [subTab, setSubTab] = useState<InspectorTab>("invariants");
   const [activePhase, setActivePhase] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -45,16 +46,18 @@ export function ProtocolWorkbench() {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-signal-emerald">
-              01 // Security &amp; Governance Workbench
+              {pt ? "02 // Security & Governance Workbench" : "02 // Security & Governance Workbench"}
             </p>
             <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
-              7 protocolos de engenharia e cibersegurança.
+              {pt
+                ? "7 protocolos de engenharia e cibersegurança."
+                : "7 engineering & cybersecurity protocols."}
             </h2>
           </div>
           <p className="text-sm leading-relaxed text-slate-400 sm:text-base">
-            Anti-Vibe Coding na prática: selecione um domínio para inspecionar os
-            invariantes de segurança, o contrato em código e os cenários de abuso
-            exigidos antes da implementação.
+            {pt
+              ? "Anti-Vibe Coding na prática: selecione um domínio para inspecionar os invariantes de segurança, o contrato em código e os cenários de abuso exigidos antes da implementação."
+              : "Anti-Vibe Coding in practice: select any domain to inspect security invariants, formal code contracts, and hostile TDD abuse cases required before implementation."}
           </p>
         </div>
 
@@ -143,7 +146,7 @@ export function ProtocolWorkbench() {
                     }`}
                   >
                     <Icon name={t.icon} className="h-3.5 w-3.5" />
-                    <span>{t.label}</span>
+                    <span>{pt ? t.pt : t.en}</span>
                   </button>
                 );
               })}
@@ -182,7 +185,7 @@ export function ProtocolWorkbench() {
                 )}
 
                 {subTab === "contract" && (
-                  <div className="overflow-hidden rounded-xl border border-white/10 bg-[#05070b]">
+                  <div className="console-island overflow-hidden rounded-xl border border-white/10 bg-[#05070b]">
                     <div className="flex items-center justify-between border-b border-white/10 bg-obsidian-100/70 px-4 py-2.5">
                       <div className="flex items-center gap-2 font-mono text-xs text-slate-300">
                         <span
@@ -198,7 +201,7 @@ export function ProtocolWorkbench() {
                         onClick={copySnippet}
                         className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-slate-300 transition hover:border-signal-emerald/50 hover:text-white"
                       >
-                        {copied ? "Copiado ✓" : "Copiar contrato"}
+                        {copied ? (pt ? "Copiado ✓" : "Copied ✓") : pt ? "Copiar contrato" : "Copy contract"}
                       </button>
                     </div>
                     <pre className="overflow-x-auto p-4 font-mono text-xs leading-6 text-slate-200">
@@ -219,7 +222,7 @@ export function ProtocolWorkbench() {
                 {subTab === "abuse" && (
                   <div className="space-y-3">
                     <div className="rounded-xl border border-signal-rose/30 bg-signal-rose/[0.06] px-4 py-3 font-mono text-xs text-rose-200">
-                      Vetores de ataque simulados (Red Phase):{" "}
+                      {pt ? "Vetores de ataque simulados (Red Phase): " : "Simulated attack vectors (Red Phase): "}
                       <strong className="text-white">{active.abuseVector}</strong>
                     </div>
                     {active.tests.map((testCase, idx) => (
@@ -242,7 +245,7 @@ export function ProtocolWorkbench() {
               <div className="space-y-5">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-slate-500">
-                    Ameaça Mitigada
+                    {pt ? "Ameaça Mitigada" : "Mitigated Threat"}
                   </p>
                   <p className="mt-2 font-mono text-xs leading-relaxed text-amber-200">
                     {active.abuseVector}
@@ -251,14 +254,14 @@ export function ProtocolWorkbench() {
 
                 <div className="border-t border-white/10 pt-5">
                   <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-slate-500">
-                    Padrão &amp; Compliance
+                    {pt ? "Padrão & Compliance" : "Standard & Compliance"}
                   </p>
                   <p className="mt-2 text-sm font-semibold text-white">{active.standard}</p>
                 </div>
 
                 <div className="border-t border-white/10 pt-5">
                   <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-slate-500">
-                    Código relacionado
+                    {pt ? "Código relacionado" : "Related Modules"}
                   </p>
                   {active.repos.length > 0 ? (
                     <ul className="mt-3 space-y-2">
