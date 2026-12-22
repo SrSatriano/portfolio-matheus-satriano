@@ -3,36 +3,37 @@ import { profile } from "@/data/projects";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 px-6 py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
-        <p className="font-mono text-xs text-slate-500">
-          © {new Date().getFullYear()} {profile.name} · Zero Trust &amp; Local-First
+    <footer className="border-t border-white/10 px-6 py-8">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 font-mono text-xs text-slate-500 sm:flex-row">
+        <p>
+          © {new Date().getFullYear()} {profile.name} · Precision Cyber-Quant Lab
         </p>
-        <p className="text-center text-xs text-slate-500 sm:text-right">
-          Atualizado em {formatDate(updated)} · Next.js ·{" "}
+        <p className="flex flex-wrap items-center justify-center gap-3">
+          <span>Atualizado em {formatDate(updated)}</span>
+          <span aria-hidden>·</span>
           <a
-            href="https://github.com/SrSatriano/portfolio-matheus-satriano/blob/main/SECURITY.md"
+            href={`${profile.portfolioRepo}/blob/main/SECURITY.md`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-400 underline-offset-4 hover:text-accent hover:underline"
+            className="text-slate-400 transition hover:text-emerald-300"
           >
             SECURITY.md
-          </a>{" "}
-          ·{" "}
+          </a>
+          <span aria-hidden>·</span>
           <a
-            href="https://github.com/SrSatriano/portfolio-matheus-satriano/tree/main/memorias"
+            href={`${profile.portfolioRepo}/tree/main/memorias`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-400 underline-offset-4 hover:text-accent hover:underline"
+            className="text-slate-400 transition hover:text-emerald-300"
           >
             memorias/
-          </a>{" "}
-          ·{" "}
+          </a>
+          <span aria-hidden>·</span>
           <a
-            href="https://github.com/SrSatriano/portfolio-matheus-satriano"
+            href={profile.portfolioRepo}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-400 underline-offset-4 hover:text-accent hover:underline"
+            className="text-slate-400 transition hover:text-emerald-300"
           >
             código-fonte
           </a>

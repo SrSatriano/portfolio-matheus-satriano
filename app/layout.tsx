@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Bricolage_Grotesque,
-  IBM_Plex_Sans,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
 import { FilmGrain } from "@/components/cinematic/FilmGrain";
 import { ScrollProgress } from "@/components/cinematic/ScrollProgress";
 import { serializeJsonLd } from "@/lib/security";
@@ -31,46 +27,43 @@ const jetbrains = JetBrains_Mono({
 
 const SITE = "https://srsatriano.github.io/portfolio-matheus-satriano/";
 const DESCRIPTION =
-  "Engenharia back-end, sistemas quantitativos, IA local e cibersegurança por design: LHN Sovereign V90, ecossistema LHN Nexus, BibleCinemaOS Studio Pro, CortaLive Pro e 46 projetos open source.";
+  "Precision Cyber-Quant Lab de Matheus Rodrigues Satriano: sistemas de baixa latência (C++20, Rust), IA local, 7 protocolos de cibersegurança e 12 módulos open-source MIT.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  title: "Matheus Rodrigues Satriano · Engenharia, Quant & AppSec",
+  title: "Matheus R. Satriano · Systems, Low-Latency & AppSec",
   description: DESCRIPTION,
   referrer: "strict-origin-when-cross-origin",
   keywords: [
     "Matheus Rodrigues Satriano",
     "SrSatriano",
-    "back-end",
-    "cibersegurança",
-    "trading quantitativo",
-    "IA local",
-    "BibleCinemaOS",
-    "CortaLive",
-    "LHN Nexus",
-    "LHN Sovereign V90",
-    "portfólio",
+    "systems engineering",
+    "low latency",
+    "C++20",
+    "Rust",
+    "AVX-512",
+    "local AI",
+    "AppSec",
+    "Zero Trust",
   ],
   authors: [{ name: "Matheus Rodrigues Satriano", url: "https://github.com/SrSatriano" }],
   alternates: { canonical: SITE },
   openGraph: {
-    title: "Matheus Rodrigues Satriano · Engenharia, Quant & AppSec",
+    title: "Matheus R. Satriano · Systems, Low-Latency & AppSec",
     description: DESCRIPTION,
     type: "website",
     locale: "pt_BR",
     url: SITE,
-    images: [{ url: "images/quant-workstation-hero.png", alt: "Estação de trabalho quant" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Matheus Rodrigues Satriano · Engenharia, Quant & AppSec",
+    title: "Matheus R. Satriano · Systems, Low-Latency & AppSec",
     description: DESCRIPTION,
-    images: ["images/quant-workstation-hero.png"],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05080f",
+  themeColor: "#040508",
   colorScheme: "dark",
 };
 
@@ -78,25 +71,20 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Matheus Rodrigues Satriano",
-  jobTitle: "Engenheiro de Software · Back-End, Sistemas Quant & Cibersegurança",
+  jobTitle: "Engenheiro de Software · Sistemas, Baixa Latência & Cibersegurança",
   url: SITE,
   sameAs: [
     "https://github.com/SrSatriano",
-    "https://lhnnexus.com/pt",
     "https://www.linkedin.com/in/matheus-rodrigues-satriano",
     "https://g.dev/satriano",
   ],
 };
 
-/**
- * Política CSP para exportação estática (GitHub Pages):
- * restringe origens de scripts, estilos, imagens e bloqueia object/base/form-action indevidos.
- */
 const STATIC_CSP = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://github.com https://img.shields.io https://raw.githubusercontent.com",
+  "img-src 'self' data: https://github.com https://raw.githubusercontent.com",
   "font-src 'self' data:",
   "connect-src 'self'",
   "object-src 'none'",

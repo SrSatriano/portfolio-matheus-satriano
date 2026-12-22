@@ -1,46 +1,31 @@
-# Portfólio — Matheus Rodrigues Satriano
+# Precision Cyber-Quant Lab — Portfólio Técnico (`@SrSatriano`)
 
-Site estático em **Next.js (App Router)** que reúne meus **7 Protocolos de Engenharia & Cibersegurança**, o **BibleCinemaOS Studio Pro**, o **ecossistema LHN Nexus**, o **CortaLive Pro**, o **LHN Sovereign V90** e todos os **46 repositórios públicos** no GitHub.
+Site técnico interativo em **Next.js (App Router, exportação estática)** focado exclusivamente em **engenharia de sistemas, baixa latência, IA local e cibersegurança por design**.
 
 **No ar:** [srsatriano.github.io/portfolio-matheus-satriano](https://srsatriano.github.io/portfolio-matheus-satriano/)
 
-## O que tem na página
+## O que o laboratório entrega
 
-| Seção | O que mostra |
+| Módulo | O que oferece |
 |---|---|
-| Abertura | identidade, console de governança, métricas atualizadas e atalho para lançamentos |
-| Protocolos AppSec | matriz interativa dos 7 domínios (SaaS, Web, FinTech, IA/Quant, Mobile, Desktop, Luau) + pipeline de 5 fases |
-| Ecossistema | BibleCinemaOS Studio Pro v1.11.0 (hardening desktop DPAPI/WCAG) e portal LHN Nexus (`lhnnexus.com`) |
-| CortaLive | fluxo de corte, celular animado, prova em produção (Afiado Games), Básico × Pro e downloads |
-| LHN V90 | arquitetura em 5 camadas com Risk Engine Gatekeeper e Kill-Switch |
-| Projetos | todos os 46 repositórios públicos com busca (`/`), filtro por frente, atalhos e ordenação |
-| Em números | KPIs, distribuição por frente, linguagens e linha do tempo (2023–2026) |
-| Sobre, Stack, Contato | princípios de engenharia, ferramentas e canais verificados |
+| **Hero Live Lab (Canvas 60 FPS)** | Simulador interativo de Order Book + curva de latência p99 + **Risk Engine Gatekeeper** com injeção de rajada (`+500 Burst`), ordem tóxica (`NaN`/negativo) e **Kill-Switch fail-closed** sincronizado com a barra global |
+| **Command Palette (`Ctrl+K` / `⌘K`)** | Navegação instantânea por teclado para módulos, protocolos `P-01..P-07` e ações do laboratório |
+| **Security & Governance Workbench** | Inspetor interativo dos **7 Protocolos AppSec** com 3 visões (`Invariantes`, `Contrato & Código` copiável e `Testes Hostis TDD`) + trilha do Pipeline de 5 Fases |
+| **Interactive Engineering Bento** | Terminal interativo (`whoami`, `protocols`, `bench --avx512`, `audit`, `ls`), benchmark comparativo Scalar vs AVX-512 (8-wide) e topologia interativa em 5 camadas |
+| **Open-Source Module Registry** | Vitrine cirúrgica dos **12 módulos MIT** curados com busca, filtros por frente e selos de CI |
 
-## Engenharia, Segurança & Governança (Protocolo P-02)
+## Segurança & Verificação (Protocolo P-02)
 
-- **Allowlist de URLs & Anti-XSS:** `lib/security.ts` restringe links externos a `https:`, `http:` e `mailto:` e sanitiza JSON-LD contra *script-breakout*.
-- **Contratos validados em runtime:** `lib/catalog-contract.ts` valida schema, datas ISO, duplicidade e segurança de URLs de `data/catalog.json`.
-- **CSP e Error Boundaries:** política CSP estática + `Referrer-Policy` em `app/layout.tsx` e isolamento por seção via `components/ErrorBoundary.tsx`.
-- **Testes automatizados (TDD & abuso):** `tests/security-and-catalog.test.ts` rodando nativamente em Node (`npm test`) sem dependências extras.
-- **Memórias persistentes:** governança viva em [`memorias/`](memorias/) e política em [`SECURITY.md`](SECURITY.md).
-
-## De onde vêm os dados
-
-`data/catalog.json` é a mesma base que gera o README do perfil ([SrSatriano/SrSatriano](https://github.com/SrSatriano/SrSatriano) → `data/projects.json`). Cards, filtros, protocolos, contagens, gráficos e linha do tempo são derivados diretamente dele (`data/catalog.ts`).
+- Allowlist estrita de URLs (`lib/security.ts`), sanitização anti-*script-breakout* de JSON-LD, CSP estática em `app/layout.tsx` e `ErrorBoundary` por seção.
+- Suíte automatizada em `tests/security-and-catalog.test.ts` validando segurança XSS, integridade de contratos, exclusão de repositórios privados pessoais e ausência total de conteúdo comercial.
+- Governança persistente em [`SECURITY.md`](SECURITY.md) e [`memorias/`](memorias/).
 
 ## Comandos CLI
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run typecheck  # tsc --noEmit
-npm test           # testes unitários + segurança XSS/contratos
-npm run build      # exportação estática em out/
+npm run verify     # typecheck + testes de segurança/contratos + build estático (out/)
 ```
-
-## Deploy
-
-Push na `main` dispara `.github/workflows/deploy-pages.yml` com gates obrigatórios de `typecheck`, `test` e `build` antes do deploy no GitHub Pages.
 
 MIT © Matheus Rodrigues Satriano

@@ -3,13 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --grid-color: rgba(34, 211, 238, 0.042);
-  --cinema-gold: #f59e0b;
-  --specular-top: rgba(255, 255, 255, 0.08);
+  --bg-obsidian: #040508;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -19,9 +20,10 @@ html {
 }
 
 body {
-  @apply bg-ink text-slate-200 antialiased overflow-x-hidden;
+  @apply bg-obsidian text-slate-200 antialiased overflow-x-hidden;
 }
 
+/* Grade de engenharia arquitetural + atmosfera profunda */
 body::before {
   content: "";
   position: fixed;
@@ -29,163 +31,78 @@ body::before {
   pointer-events: none;
   z-index: 0;
   background-image:
-    radial-gradient(ellipse 65% 42% at 50% 0%, rgba(34, 211, 238, 0.09), transparent),
-    radial-gradient(ellipse 40% 30% at 88% 12%, rgba(245, 158, 11, 0.055), transparent),
-    linear-gradient(var(--grid-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px) 50% 0 / 320px 100%,
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 6px);
-  mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+    radial-gradient(ellipse 65% 45% at 50% -10%, rgba(16, 185, 129, 0.085), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 88% 15%, rgba(56, 189, 248, 0.055), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
 }
 
 ::selection {
-  @apply bg-accent/30 text-white;
+  background: rgba(16, 185, 129, 0.28);
+  color: #ffffff;
 }
 
 :focus-visible {
-  @apply outline-none ring-2 ring-accent/70 ring-offset-2 ring-offset-ink;
+  outline: 2px solid rgba(16, 185, 129, 0.75);
+  outline-offset: 2px;
 }
 
 @layer utilities {
-  .text-gradient {
-    @apply bg-gradient-to-r from-accent-glow via-accent to-mint bg-clip-text text-transparent;
-  }
-
-  .text-gradient-gold {
-    @apply bg-gradient-to-r from-amber-200 via-amber-400 to-orange-400 bg-clip-text text-transparent;
-  }
-
-  .cinematic-glow {
-    text-shadow: 0 0 60px rgba(34, 211, 238, 0.35);
-  }
-
-  .card-glass {
-    @apply rounded-xl border border-white/10 bg-ink-50/75 backdrop-blur-xl;
+  /* Mouse-tracking Spotlight Card (estilo Linear/Vercel sem re-render React) */
+  .spotlight-card {
+    position: relative;
+    background: linear-gradient(180deg, rgba(14, 17, 24, 0.92) 0%, rgba(9, 11, 16, 0.96) 100%);
+    border: 1px solid var(--hairline);
     box-shadow:
-      inset 0 1px 0 var(--specular-top),
-      0 20px 50px -30px rgba(0, 0, 0, 0.75);
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 24px 60px -36px rgba(0, 0, 0, 0.9);
+    transition: border-color 0.25s ease, transform 0.25s ease;
   }
 
-  .glow-ring {
-    box-shadow:
-      0 0 0 1px rgba(34, 211, 238, 0.35),
-      0 12px 42px -10px rgba(34, 211, 238, 0.45);
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      var(--spot-color, rgba(16, 185, 129, 0.11)),
+      transparent 65%
+    );
   }
 
-  .glow-ring-gold {
-    box-shadow:
-      0 0 0 1px rgba(245, 158, 11, 0.35),
-      0 12px 42px -12px rgba(245, 158, 11, 0.4);
+  .spotlight-card:hover::before,
+  .spotlight-card:focus-within::before {
+    opacity: 1;
   }
 
-  .letterbox-top,
-  .letterbox-bottom {
-    @apply pointer-events-none absolute left-0 right-0 z-[5] h-16 sm:h-24;
-    background: linear-gradient(to bottom, #05080f 0%, transparent 100%);
+  .spotlight-card:hover {
+    border-color: var(--hairline-strong);
   }
 
-  .letterbox-top {
-    top: 0;
+  .text-gradient-precision {
+    background: linear-gradient(100deg, #ffffff 10%, #d1fae5 55%, #34d399 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  .letterbox-bottom {
-    bottom: 0;
-    background: linear-gradient(to top, #05080f 0%, transparent 100%);
+  .hairline-divider {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.12) 20%,
+      rgba(16, 185, 129, 0.25) 50%,
+      rgba(255, 255, 255, 0.12) 80%,
+      transparent 100%
+    );
   }
 
   .film-grain {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain 0.5s steps(2) infinite;
-  }
-
-  .scroll-cue {
-    @apply flex items-start justify-center;
-  }
-
-  .text-shadow-cinema {
-    text-shadow:
-      0 1px 2px rgba(5, 8, 15, 0.92),
-      0 6px 26px rgba(5, 8, 15, 0.88),
-      0 0 42px rgba(5, 8, 15, 0.55);
-  }
-
-  /* Gradiente no sobrenome sem text-shadow para manter recorte limpo. */
-  .hero-surname {
-    @apply bg-gradient-to-r from-accent-glow via-accent to-emerald-300 bg-clip-text text-transparent;
-    text-shadow: none;
-    filter: drop-shadow(0 6px 26px rgba(5, 8, 15, 0.92));
-  }
-
-  .project-card {
-    transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
-  }
-
-  .project-card:hover,
-  .project-card:focus-within {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--c) 58%, transparent);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 16px 48px -20px color-mix(in srgb, var(--c) 65%, transparent);
-  }
-
-  .cat-chip {
-    border: 1px solid color-mix(in srgb, var(--c) 42%, transparent);
-    background: color-mix(in srgb, var(--c) 14%, transparent);
-  }
-
-  .hero-readable {
-    isolation: isolate;
-  }
-
-  .cinematic-plate {
-    background:
-      linear-gradient(115deg, rgba(34, 211, 238, 0.09), transparent 26%),
-      linear-gradient(295deg, rgba(16, 185, 129, 0.08), transparent 34%),
-      linear-gradient(25deg, rgba(245, 158, 11, 0.055), transparent 28%),
-      repeating-linear-gradient(90deg, transparent 0 58px, rgba(255, 255, 255, 0.028) 58px 59px),
-      linear-gradient(180deg, #04070e 0%, #07101c 48%, #05080f 100%);
-  }
-
-  .dossier-grid {
-    background-image:
-      linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: linear-gradient(to right, black, transparent 78%);
-  }
-
-  .section-rule {
-    @apply border-y border-white/10;
-    background:
-      linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.2), transparent) top / 100% 1px no-repeat,
-      linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.14), transparent) bottom / 100% 1px no-repeat;
-  }
-
-  .dossier-panel {
-    @apply rounded-xl border border-white/10 bg-ink-50/70 backdrop-blur-xl;
-    box-shadow:
-      inset 0 1px 0 var(--specular-top),
-      0 24px 60px -30px rgba(0, 0, 0, 0.8);
-  }
-}
-
-@keyframes grain {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(-2%, -2%);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }

@@ -1,33 +1,22 @@
 /**
- * Contratos tipados, validação estrutural em tempo de carga e motor de busca/filtro
- * testável para o catálogo de projetos e protocolos de engenharia.
+ * Contratos tipados, validação estrutural e motor de busca/filtro
+ * para o catálogo técnico curado (12 módulos MIT + 7 protocolos AppSec).
  */
 import { isSafeExternalUrl } from "./security";
 
-export type CategoryId =
-  | "quant"
-  | "ai"
-  | "media"
-  | "product"
-  | "web3"
-  | "infra"
-  | "origins";
+export type CategoryId = "quant" | "ai" | "systems" | "fintech";
 
 export type IconName =
   | "chart"
   | "chip"
-  | "play"
-  | "briefcase"
-  | "cube"
   | "server"
-  | "sprout"
   | "shield"
   | "lock"
   | "layers"
   | "bank"
   | "phone"
   | "gamepad"
-  | "clapper";
+  | "terminal";
 
 export type Category = {
   id: CategoryId;
@@ -35,7 +24,6 @@ export type Category = {
   short: string;
   color: string;
   color_light: string;
-  emoji: string;
   icon: IconName;
   intro: string;
 };
@@ -49,13 +37,12 @@ export type Project = {
   highlights: string[];
   stack: string[];
   created: string;
+  metric?: string;
   featured?: boolean;
-  new?: boolean;
   ci?: string;
   license?: string;
   demo?: string;
   download?: string;
-  no_lang?: boolean;
 };
 
 export type Protocol = {
@@ -70,6 +57,10 @@ export type Protocol = {
   summary: string;
   invariants: string[];
   tests: string[];
+  snippetLang: string;
+  snippetTitle: string;
+  snippet: string;
+  abuseVector: string;
   repos: string[];
 };
 
@@ -79,44 +70,16 @@ export type PipelinePhase = {
   detail: string;
 };
 
-export type BibleCinemaMeta = {
-  version: string;
-  site: string;
-  repo: string;
-  installer: string;
-  portable: string;
-  manual_pt: string;
-  manual_es: string;
-  release_notes: string;
-};
-
-export type CortaLiveMeta = {
-  site: string;
-  install: string;
-  price: string;
-  installments: string;
-  live_since: string;
-  showcase: {
-    name: string;
-    tiktok: string;
-    youtube: string;
-    instagram: string;
-  };
-};
-
 export type Catalog = {
   owner: string;
   updated: string;
   categories: Category[];
   projects: Project[];
-  cortalive?: CortaLiveMeta;
-  biblecinema?: BibleCinemaMeta;
-  protocols?: Protocol[];
-  pipeline?: PipelinePhase[];
+  protocols: Protocol[];
+  pipeline: PipelinePhase[];
 };
 
-export type ProjectToggle = "new" | "featured" | "ci" | "site";
-export type ProjectSort = "relevance" | "newest" | "alpha";
+export type ProjectSort = "relevance" | "alpha";
 
 export const MAX_SEARCH_LENGTH = 120;
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -192,7 +155,7 @@ export function filterAndSortProjects(
   categories: readonly Category[],
   options: {
     category: CategoryId | "all";
-    toggles: ReadonlySet<ProjectToggle>;
+    onlyCi?: boolean;
     query: string;
     sort?: ProjectSort;
   }
@@ -203,10 +166,7 @@ export function filterAndSortProjects(
 
   const filtered = projects.filter((project) => {
     if (options.category !== "all" && project.cat !== options.category) return false;
-    if (options.toggles.has("new") && !project.new) return false;
-    if (options.toggles.has("featured") && !project.featured) return false;
-    if (options.toggles.has("ci") && !project.ci) return false;
-    if (options.toggles.has("site") && !project.demo && !project.download) return false;
+    if (options.onlyCi && !project.ci) return false;
 
     if (terms.length === 0) return true;
     const haystack = normalizeText(
@@ -215,6 +175,7 @@ export function filterAndSortProjects(
         project.name,
         project.summary,
         project.lang,
+        project.metric ?? "",
         ...project.stack,
         ...project.highlights,
       ].join(" ")
@@ -224,15 +185,12 @@ export function filterAndSortProjects(
 
   const mode = options.sort ?? "relevance";
   const rank = (p: Project) =>
-    (p.new ? 0 : p.featured ? 1 : p.ci ? 2 : 3) * 10 + (catOrder.get(p.cat) ?? 0);
+    (p.featured ? 0 : p.ci ? 1 : 2) * 10 + (catOrder.get(p.cat) ?? 0);
 
   return [...filtered].sort((a, b) => {
-    if (mode === "newest") {
-      return b.created.localeCompare(a.created) || a.title.localeCompare(b.title);
-    }
     if (mode === "alpha") {
       return a.title.localeCompare(b.title, "pt-BR");
     }
-    return rank(a) - rank(b) || b.created.localeCompare(a.created);
+    return rank(a) - rank(b) || a.title.localeCompare(b.title, "pt-BR");
   });
 }

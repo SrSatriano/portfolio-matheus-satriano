@@ -1,64 +1,43 @@
-import { About } from "@/components/About";
-import { Chapters } from "@/components/Chapters";
-import { Contact } from "@/components/Contact";
-import { CortaLive } from "@/components/CortaLive";
-import { EcosystemShowcase } from "@/components/EcosystemShowcase";
-import { EngineeringProtocols } from "@/components/EngineeringProtocols";
+import { CommandPalette } from "@/components/CommandPalette";
+import { EngineeringBento } from "@/components/EngineeringBento";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import { FlagshipLHN } from "@/components/FlagshipLHN";
 import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/Hero";
+import { HeroLab } from "@/components/HeroLab";
+import { LabProvider } from "@/components/LabContext";
+import { ModuleRegistry } from "@/components/ModuleRegistry";
 import { Nav } from "@/components/Nav";
-import { Numbers } from "@/components/Numbers";
-import { ProjectExplorer } from "@/components/ProjectExplorer";
-import { Stack } from "@/components/Stack";
+import { ProtocolWorkbench } from "@/components/ProtocolWorkbench";
+import { TechContact } from "@/components/TechContact";
 
 export default function Home() {
   return (
-    <>
+    <LabProvider>
       <a
-        href="#projetos"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-ink"
+        href="#modulos"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-lg focus:bg-signal-emerald focus:px-4 py-2 focus:font-mono focus:text-xs focus:font-bold focus:text-obsidian"
       >
-        Pular para os projetos
+        Pular para os módulos
       </a>
       <Nav />
+      <CommandPalette />
       <main>
-        <ErrorBoundary sectionName="Hero">
-          <Hero />
+        <ErrorBoundary sectionName="Hero Lab">
+          <HeroLab />
         </ErrorBoundary>
-        <ErrorBoundary sectionName="Protocolos de Engenharia">
-          <EngineeringProtocols />
+        <ErrorBoundary sectionName="Security & Governance Workbench">
+          <ProtocolWorkbench />
         </ErrorBoundary>
-        <ErrorBoundary sectionName="Ecossistema de Produtos">
-          <EcosystemShowcase />
+        <ErrorBoundary sectionName="Interactive Engineering Bento">
+          <EngineeringBento />
         </ErrorBoundary>
-        <ErrorBoundary sectionName="CortaLive">
-          <CortaLive />
+        <ErrorBoundary sectionName="Open-Source Module Registry">
+          <ModuleRegistry />
         </ErrorBoundary>
-        <ErrorBoundary sectionName="LHN Sovereign V90">
-          <FlagshipLHN />
-        </ErrorBoundary>
-        <ErrorBoundary sectionName="Explorador de Projetos">
-          <ProjectExplorer />
-        </ErrorBoundary>
-        <ErrorBoundary sectionName="Em Números">
-          <Numbers />
-        </ErrorBoundary>
-        <ErrorBoundary sectionName="Capítulos">
-          <Chapters />
-        </ErrorBoundary>
-        <ErrorBoundary sectionName="Sobre">
-          <About />
-        </ErrorBoundary>
-        <ErrorBoundary sectionName="Stack">
-          <Stack />
-        </ErrorBoundary>
-        <ErrorBoundary sectionName="Contato">
-          <Contact />
+        <ErrorBoundary sectionName="Contato Técnico">
+          <TechContact />
         </ErrorBoundary>
       </main>
       <Footer />
-    </>
+    </LabProvider>
   );
 }

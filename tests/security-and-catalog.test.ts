@@ -6,9 +6,29 @@ import {
   filterAndSortProjects,
   normalizeSearchText,
   validateCatalogData,
-  type ProjectToggle,
 } from "../lib/catalog-contract";
 import { isSafeExternalUrl, safeExternalUrl, serializeJsonLd } from "../lib/security";
+
+const PRIVATE_PERSONAL_REPOS = [
+  "vagas-alerta",
+  "rotanorte",
+  "loteria-ia",
+  "omniforge-studio",
+  "videoos",
+  "satriano-studio",
+];
+
+const FORBIDDEN_SALES_TERMS = [
+  "buymeacoffee",
+  "r$ 297",
+  "corta150",
+  "cupom de desconto",
+  "cakto",
+  "cortalive",
+  "biblecinemaos",
+  "lhnnexus",
+  "afiado games",
+];
 
 describe("Segurança Web (Protocolo P-02 — Zero Trust)", () => {
   it("aceita apenas protocolos seguros na allowlist", () => {
@@ -49,33 +69,37 @@ describe("Segurança Web (Protocolo P-02 — Zero Trust)", () => {
   });
 });
 
-describe("Contratos do Catálogo e Protocolos", () => {
-  it("valida o catalog.json real sem erros e inclui lançamentos e 7 protocolos", () => {
+describe("Privacidade, Contratos e Ausência de Conteúdo Comercial", () => {
+  it("valida o catalog.json com 12 módulos MIT, 7 protocolos e 5 fases", () => {
     const validated = validateCatalogData(catalogJson);
-    assert.ok(validated.projects.length >= 46);
-    assert.ok(validated.projects.some((p) => p.name === "BibleCinemaOS-Studio"));
-    assert.ok(validated.projects.some((p) => p.name === "CortaLive-Basico"));
-    assert.ok(validated.projects.some((p) => p.name === "LHN-V90-IA"));
-    assert.equal(validated.protocols?.length, 7);
-    assert.equal(validated.pipeline?.length, 5);
+    assert.equal(validated.projects.length, 12);
+    assert.equal(validated.protocols.length, 7);
+    assert.equal(validated.pipeline.length, 5);
+    assert.ok(validated.projects.every((p) => p.license === "MIT"));
   });
 
-  it("rejeita projeto duplicado", () => {
-    const broken = structuredClone(catalogJson);
-    broken.projects.push(structuredClone(broken.projects[0]));
-    assert.throws(() => validateCatalogData(broken), /duplicado/i);
+  it("garante que nenhum repositório privado pessoal nem termo comercial esteja no catálogo", () => {
+    const rawLower = JSON.stringify(catalogJson).toLowerCase();
+    for (const repo of PRIVATE_PERSONAL_REPOS) {
+      assert.equal(rawLower.includes(repo), false, `Repo privado encontrado no catálogo: ${repo}`);
+    }
+    for (const term of FORBIDDEN_SALES_TERMS) {
+      assert.equal(rawLower.includes(term), false, `Termo comercial encontrado no catálogo: ${term}`);
+    }
   });
 
-  it("rejeita URL demo maliciosa no catálogo", () => {
-    const broken = structuredClone(catalogJson);
-    (broken.projects[0] as Record<string, unknown>).demo = "javascript:alert(1)";
-    assert.throws(() => validateCatalogData(broken), /insegura/i);
-  });
+  it("rejeita projeto duplicado, URL maliciosa e data inválida", () => {
+    const dup = structuredClone(catalogJson);
+    dup.projects.push(structuredClone(dup.projects[0]));
+    assert.throws(() => validateCatalogData(dup), /duplicado/i);
 
-  it("rejeita data fora do formato ISO", () => {
-    const broken = structuredClone(catalogJson);
-    broken.projects[0].created = "22/12/2026";
-    assert.throws(() => validateCatalogData(broken), /inválida/i);
+    const xss = structuredClone(catalogJson);
+    (xss.projects[0] as Record<string, unknown>).demo = "javascript:alert(1)";
+    assert.throws(() => validateCatalogData(xss), /insegura/i);
+
+    const badDate = structuredClone(catalogJson);
+    badDate.projects[0].created = "22/12/2026";
+    assert.throws(() => validateCatalogData(badDate), /inválida/i);
   });
 });
 
@@ -84,43 +108,31 @@ describe("Motor de Busca, Filtro e Abuso de Input", () => {
 
   it("normaliza acentos e limita entradas gigantescas", () => {
     assert.equal(normalizeSearchText("  Cibersegurança & Finanças  "), "ciberseguranca & financas");
-    const huge = "a".repeat(5000);
-    assert.equal(normalizeSearchText(huge).length, MAX_SEARCH_LENGTH);
+    assert.equal(normalizeSearchText("a".repeat(5000)).length, MAX_SEARCH_LENGTH);
   });
 
-  it("filtra por múltiplos termos, categoria e ordenação", () => {
-    const dpapiMatches = filterAndSortProjects(catalog.projects, catalog.categories, {
-      category: "all",
-      toggles: new Set(),
-      query: "DPAPI Windows",
+  it("filtra corretamente por linguagem, frente e flag CI", () => {
+    const avx = filterAndSortProjects(catalog.projects, catalog.categories, {
+      category: "quant",
+      onlyCi: true,
+      query: "AVX-512 C++20",
     });
-    assert.ok(dpapiMatches.some((p) => p.name === "BibleCinemaOS-Studio"));
-    assert.ok(dpapiMatches.some((p) => p.name === "omniforge-studio"));
-
-    const newest = filterAndSortProjects(catalog.projects, catalog.categories, {
-      category: "all",
-      toggles: new Set(),
-      query: "",
-      sort: "newest",
-    });
-    assert.equal(newest[0].name, "BibleCinemaOS-Studio");
+    assert.equal(avx.length, 1);
+    assert.equal(avx[0].name, "avx512-options-pricing-engine");
 
     const alpha = filterAndSortProjects(catalog.projects, catalog.categories, {
-      category: "quant",
-      toggles: new Set<ProjectToggle>(["ci"]),
+      category: "systems",
       query: "",
       sort: "alpha",
     });
-    assert.ok(alpha.length >= 3);
-    assert.ok(alpha.every((p) => p.cat === "quant" && Boolean(p.ci)));
+    assert.equal(alpha.length, 3);
   });
 
-  it("suporta caracteres especiais de regex e payloads XSS na busca sem quebrar", () => {
-    const results = filterAndSortProjects(catalog.projects, catalog.categories, {
+  it("suporta payloads XSS e caracteres de regex sem quebrar", () => {
+    const res = filterAndSortProjects(catalog.projects, catalog.categories, {
       category: "all",
-      toggles: new Set(),
       query: "<script>alert(.*?)[[[(1)</script>",
     });
-    assert.deepEqual(results, []);
+    assert.deepEqual(res, []);
   });
 });

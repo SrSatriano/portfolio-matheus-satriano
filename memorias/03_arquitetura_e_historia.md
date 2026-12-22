@@ -1,38 +1,31 @@
-# Arquitetura e História — Portfólio Matheus Rodrigues Satriano
+# Arquitetura e História — Portfólio Precision Cyber-Quant Lab
 
 ## 1. Visão Geral
-Site estático interativo em **Next.js 14 (App Router, `output: "export"`)**, **TypeScript strict**, **Tailwind CSS** e **Framer Motion**, publicado em `https://srsatriano.github.io/portfolio-matheus-satriano/`.
+Site estático interativo em **Next.js 14 (App Router, `output: "export"`)**, **TypeScript strict** e **Tailwind CSS**, projetado como um **Precision Cyber-Quant Lab** 100% técnico (sem anúncios comerciais e sem exposição de repositórios privados). Publicado em `https://srsatriano.github.io/portfolio-matheus-satriano/`.
 
-## 2. Arquitetura de Rotas, Contratos e Componentes
+## 2. Arquitetura de Componentes & Estado
 ```text
-data/catalog.json (fonte única compartilhada com SrSatriano/SrSatriano)
+data/catalog.json (sincronizado com SrSatriano/SrSatriano -> 12 módulos MIT + 7 protocolos)
         │
         ▼
+lib/security.ts         (allowlist URLs + serializeJsonLd anti-breakout)
 lib/catalog-contract.ts (validateCatalogData + filterAndSortProjects)
-lib/security.ts         (isSafeExternalUrl + safeExternalUrl + serializeJsonLd)
         │
         ▼
 app/layout.tsx (CSP estática + Bricolage Grotesque / IBM Plex Sans / JetBrains Mono)
         │
         ▼
-app/page.tsx (seções isoladas por ErrorBoundary)
-  ├── Hero                 (workstation hero + Governance Console)
-  ├── EngineeringProtocols (matriz interativa P-01..P-07 + Pipeline de 5 Fases)
-  ├── EcosystemShowcase    (BibleCinemaOS Studio Pro v1.11 + LHN Nexus)
-  ├── CortaLive            (fluxo, celular animado, Afiado Games em produção)
-  ├── FlagshipLHN          (arquitetura em 5 camadas com Risk Engine Gatekeeper)
-  ├── ProjectExplorer      (busca com '/', filtros, ordenação, 46 projetos)
-  ├── Numbers              (KPIs, rosca por frente, linguagens, linha do tempo)
-  ├── Chapters / About / Stack / Contact / Footer
+LabProvider (Kill-Switch global, Burst/Toxic triggers, Command Palette ⌘K, Protocolo ativo)
+  ├── Nav + CommandPalette (Ctrl+K / ⌘K)
+  ├── HeroLab + MatchingEngineCanvas (Canvas 60 FPS + Risk Gatekeeper + Kill-Switch)
+  ├── ProtocolWorkbench (7 protocolos: Invariantes | Contrato & Código | Testes Hostis TDD)
+  ├── EngineeringBento (Shell interativo + Benchmark AVX-512 + Topologia 5 camadas)
+  ├── ModuleRegistry (12 módulos MIT curados com Spotlight, busca e filtros)
+  └── TechContact + Footer
 ```
 
 ## 3. Postura de Segurança Web (Protocolo P-02)
-- **Allowlist de URLs:** todos os links externos são validados por `safeExternalUrl()` (`https:`, `http:`, `mailto:`).
-- **CSP e Referrer:** `<meta httpEquiv="Content-Security-Policy">` restringe `default-src`, `object-src 'none'`, `base-uri 'self'` e `form-action 'none'`; `Referrer-Policy` definida como `strict-origin-when-cross-origin`.
-- **Anti-XSS em JSON-LD:** `serializeJsonLd()` neutraliza `<`, `>`, `&` e separadores Unicode.
-- **Error Boundaries:** isolamento de erro por seção sem vazamento de stack traces.
-
-## 4. História da Implementação
-- **Mai 2026:** Primeira versão do site com dossiê cinematográfico e módulos OSS.
-- **Nov 2026:** Unificação com `catalog.json` (45 repositórios), CortaLive, explorador e seção "Em números".
-- **Dez 2026:** Redesign Sovereign Systems (tipografia editorial `Bricolage Grotesque` + `IBM Plex Sans`), seção interativa dos 7 Protocolos AppSec, vitrines do BibleCinemaOS Studio Pro v1.11 e LHN Nexus, arquitetura em 5 camadas do LHN V90, hardening P-02, testes automatizados de segurança/contratos e governança `memorias/`.
+- **Zero Trust no cliente:** `safeExternalUrl()` em todos os links externos, `serializeJsonLd()` escapando `<`, `>`, `&` e separadores Unicode.
+- **CSP e Referrer:** política restritiva (`object-src 'none'`, `base-uri 'self'`, `form-action 'none'`) e `strict-origin-when-cross-origin`.
+- **Error Boundaries & Privacidade:** cada seção isolada por `ErrorBoundary`; testes automatizados garantem que nenhum dos 6 repositórios pessoais privatizados nem termos comerciais entrem no catálogo.
+- **Performance:** animações nativas CSS + `requestAnimationFrame` sem overhead de Framer Motion (~115 kB First Load JS).
